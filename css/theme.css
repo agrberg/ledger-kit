@@ -1,0 +1,10 @@
+/* The one import an app needs, after `@import 'tailwindcss'`. tokens.css can also be imported alone. */
+
+@import './tokens.css';
+@import './base.css';
+@import './components.css';
+@import './stamp.css';
+@import './docs.css';
+
+/* Tailwind does not scan linked packages, so the utilities used by the React primitives are declared here. */
+@source "../src";

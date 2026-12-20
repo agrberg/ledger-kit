@@ -1,0 +1,56 @@
+{
+  "name": "ledger-theme",
+  "version": "0.0.0",
+  "description": "Paper-and-ink IRS-form theme: tokens, CSS, and a few React primitives.",
+  "type": "module",
+  "files": [
+    "css",
+    "src"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./theme.css": "./css/theme.css",
+    "./tokens.css": "./css/tokens.css",
+    "./vite": {
+      "types": "./src/vite.d.ts",
+      "default": "./src/vite.js"
+    },
+    "./theme-init.js": "./src/theme-init.js",
+    "./contrast": "./src/contrast.ts"
+  },
+  "scripts": {
+    "lint": "oxlint --deny-warnings",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1",
+    "vite": "^8.1.1"
+  },
+  "peerDependenciesMeta": {
+    "vite": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^31.3.0",
+    "oxlint": "^1.71.0",
+    "prettier": "^3.9.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.1.1",
+    "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "fsevents@2.3.3": true
+  }
+}

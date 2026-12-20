@@ -1,0 +1,110 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, expect, test, vi } from 'vitest';
+import {
+  Field,
+  FieldGroup,
+  LineRow,
+  PartHeader,
+  ResultStamp,
+  SiteHeader,
+  ThemeToggle,
+  THEME_KEY,
+} from '../src/index.ts';
+
+afterEach(() => {
+  delete document.documentElement.dataset.theme;
+  window.localStorage.clear();
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
+
+test('PartHeader labels the part and titles the section', () => {
+  render(<PartHeader part="II" title="Saved scenarios" />);
+  expect(screen.getByRole('heading', { level: 2, name: 'Saved scenarios' })).toHaveClass('part-header__title');
+  expect(screen.getByText('Part II')).toHaveClass('part-header__label');
+});
+
+test('Field connects the label, hint, and error to the control', () => {
+  render(
+    <Field label="Wages ($)" hint="Before tax." error="Enter a number.">
+      {(control) => <input {...control} />}
+    </Field>,
+  );
+  const input = screen.getByLabelText('Wages ($)');
+  expect(input).toHaveAttribute('aria-invalid', 'true');
+  expect(input).toHaveAccessibleDescription('Before tax. Enter a number.');
+});
+
+test('Field without a hint or error adds no aria-describedby and does not mark the control invalid', () => {
+  render(<Field label="Name">{(control) => <input {...control} />}</Field>);
+  const input = screen.getByLabelText('Name');
+  expect(input).not.toHaveAttribute('aria-describedby');
+  expect(input).not.toHaveAttribute('aria-invalid');
+});
+
+test('FieldGroup passes one hint id to its controls', () => {
+  render(
+    <FieldGroup hint="Both apply to interest.">
+      {(hintId) => (
+        <>
+          <input aria-label="Rate" aria-describedby={hintId} />
+          <input aria-label="Cap" aria-describedby={hintId} />
+        </>
+      )}
+    </FieldGroup>,
+  );
+  expect(screen.getByLabelText('Rate')).toHaveAccessibleDescription('Both apply to interest.');
+  expect(screen.getByLabelText('Cap')).toHaveAccessibleDescription('Both apply to interest.');
+});
+
+test('LineRow shows the number, the label, and the value', () => {
+  const { container } = render(<LineRow number="3" label="Tax" value="$1,200" />);
+  expect(container.querySelector('.line-row__number')).toHaveTextContent('3');
+  expect(container.querySelector('.line-row__value')).toHaveTextContent('$1,200');
+});
+
+test('ResultStamp announces its word, hides its icon, and takes its tone from the prop', () => {
+  render(<ResultStamp tone="fail" word="FAILS" icon="✗" margin="0.4 points over." />);
+  const stamp = screen.getByRole('status');
+  expect(stamp).toHaveClass('stamp', 'stamp--fail');
+  expect(stamp).toHaveTextContent('FAILS');
+  expect(screen.getByText('✗')).toHaveAttribute('aria-hidden', 'true');
+  expect(screen.getByText('0.4 points over.')).toHaveClass('stamp__margin');
+});
+
+test('SiteHeader renders its heading, its subtitle, and a nav only when given links', () => {
+  const { rerender } = render(<SiteHeader heading="Calculator" subtitle="Not an IRS form." />);
+  expect(screen.getByRole('heading', { level: 1, name: 'Calculator' })).toBeInTheDocument();
+  expect(screen.getByText('Not an IRS form.')).toBeInTheDocument();
+  expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
+  rerender(
+    <SiteHeader heading="Calculator">
+      <a href="/source">Source</a>
+    </SiteHeader>,
+  );
+  expect(screen.getByRole('navigation', { name: 'Site' })).toContainElement(
+    screen.getByRole('link', { name: 'Source' }),
+  );
+});
+
+test('ThemeToggle starts from the system theme, applies the other theme on click, and remembers it', async () => {
+  vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: true } as MediaQueryList);
+  render(<ThemeToggle />);
+  await userEvent.click(screen.getByRole('button', { name: 'Light mode' }));
+  expect(document.documentElement.dataset.theme).toBe('light');
+  expect(window.localStorage.getItem(THEME_KEY)).toBe('light');
+  expect(screen.getByRole('button', { name: 'Dark mode' })).toBeInTheDocument();
+});
+
+test('ThemeToggle prefers the theme already applied to the page over the system theme', () => {
+  document.documentElement.dataset.theme = 'dark';
+  render(<ThemeToggle />);
+  expect(screen.getByRole('button', { name: 'Light mode' })).toBeInTheDocument();
+});
+
+test('ThemeToggle works where matchMedia is missing', () => {
+  vi.stubGlobal('matchMedia', undefined);
+  render(<ThemeToggle />);
+  expect(screen.getByRole('button', { name: 'Dark mode' })).toBeInTheDocument();
+});
