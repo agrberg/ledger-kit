@@ -326,7 +326,12 @@
 
   .dialog {
     box-sizing: border-box;
-    max-width: min(32rem, calc(100vw - 2rem));
+    /* Tailwind's preflight zeroes every margin, which would un-center a modal dialog. */
+    margin: auto;
+    width: calc(100% - 2rem);
+    max-width: 28rem;
+    max-height: 85vh;
+    overflow-y: auto;
     padding: 1rem 1.25rem;
     border: 2px solid var(--ink);
     background: var(--paper-raised);
@@ -356,5 +361,11 @@
 @media print {
   .site-header__toggle {
     display: none;
+  }
+
+  /* Browsers drop background colors when printing unless asked, which would leave paper-colored text on white. */
+  .part-header {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
   }
 }
