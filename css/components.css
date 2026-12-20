@@ -267,6 +267,53 @@
     font-size: 0.75rem;
   }
 
+  /* Below 40rem a .ledger-table--stack table becomes one card per row. Give each cell a data-label for its caption. */
+
+  @media (width < 40rem) {
+    .ledger-table--stack thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .ledger-table--stack,
+    .ledger-table--stack tbody,
+    .ledger-table--stack tr,
+    .ledger-table--stack td {
+      display: block;
+    }
+
+    .ledger-table--stack tr {
+      margin-bottom: 0.75rem;
+      border: 1px solid var(--border);
+      background: var(--paper-raised);
+    }
+
+    .ledger-table--stack td {
+      position: relative;
+      padding: 0.3rem 0.75rem 0.3rem 50%;
+      border-bottom: none;
+      text-align: right;
+    }
+
+    .ledger-table--stack td[data-label]::before {
+      content: attr(data-label);
+      position: absolute;
+      left: 0.75rem;
+      font-family: var(--font-chrome);
+      font-weight: 700;
+      text-align: left;
+    }
+
+    .ledger-table--stack td:first-child {
+      padding-left: 0.75rem;
+      border-bottom: 1px solid var(--rule);
+      text-align: left;
+    }
+  }
+
   /* Buttons and small controls */
 
   .button {
