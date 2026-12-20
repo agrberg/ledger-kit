@@ -82,7 +82,7 @@ import { Field, FieldGroup, LineRow, PartHeader, ResultStamp, SiteHeader, ThemeT
 | `PartHeader` | `part: string`, `title: string`                                                                                                                                    |
 | `Field`      | `label`, `hint?`, `help?`, `error?`, `children: (control) => ReactNode`. Spread `control` onto the input. It carries `id`, `aria-describedby`, and `aria-invalid`. |
 
-`help` is a longer explanation. The label gets a dashed underline, and the text shows in a popover above it on hover, on click or tap, and while the control has focus. Escape or a click elsewhere closes it. The popover is also in `aria-describedby`.
+`help` is a longer explanation. The label gets a dashed underline, and the text shows in a popover above it on hover and on click or tap. A click stays open until Escape or a click elsewhere, including into the control. Focusing the control does not open it. The popover is also in `aria-describedby`.
 | `FieldGroup` | `hint?`, `children: (hintId) => ReactNode` |
 | `LineRow` | `number`, `label`, `value` |
 | `ResultStamp` | `tone: 'pass' \| 'fail' \| 'note'`, `word`, `icon?`, `margin?` |

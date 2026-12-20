@@ -1,17 +1,15 @@
-import { useEffect, useId, useRef, useState, type FocusEventHandler, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 
 interface ControlProps {
   id: string;
   'aria-describedby'?: string;
   'aria-invalid'?: true;
-  onFocus?: FocusEventHandler;
-  onBlur?: FocusEventHandler;
 }
 
 interface FieldProps {
   label: ReactNode;
   hint?: ReactNode;
-  /** Longer explanation, shown in a popover when the label is hovered or clicked or the control is focused. */
+  /** Longer explanation, shown in a popover when the label is hovered or clicked. Focusing the control does not open it. */
   help?: ReactNode;
   error?: ReactNode;
   /** Renders the control. Spread the props it receives onto the input or select. */
@@ -24,14 +22,19 @@ export function Field({ label, hint, help, error, children }: FieldProps) {
   const hintId = `${controlId}-hint`;
   const helpId = `${controlId}-help`;
   const errorId = `${controlId}-error`;
-  const [open, setOpen] = useState(false);
-  const wrap = useRef<HTMLDivElement>(null);
+  const [hovered, setHovered] = useState(false);
+  const [pinned, setPinned] = useState(false);
+  const open = hovered || pinned;
+  const labelWrap = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
     const close = (event: Event) => {
-      if (event instanceof KeyboardEvent ? event.key === 'Escape' : !wrap.current?.contains(event.target as Node)) {
-        setOpen(false);
+      const outside =
+        event instanceof KeyboardEvent ? event.key === 'Escape' : !labelWrap.current?.contains(event.target as Node);
+      if (outside) {
+        setHovered(false);
+        setPinned(false);
       }
     };
     document.addEventListener('keydown', close);
@@ -43,17 +46,16 @@ export function Field({ label, hint, help, error, children }: FieldProps) {
   }, [open]);
 
   const describedBy = [hint ? hintId : null, help ? helpId : null, error ? errorId : null].filter(Boolean).join(' ');
-  const controlHasFocus = () => document.activeElement?.id === controlId;
   return (
-    <div className="field" ref={wrap}>
+    <div className="field">
       {help ? (
-        <div className="field__label-wrap">
+        <div className="field__label-wrap" ref={labelWrap}>
           <label
             className="field__label field__label--help"
             htmlFor={controlId}
-            onMouseEnter={() => setOpen(true)}
-            onMouseLeave={() => !controlHasFocus() && setOpen(false)}
-            onClick={() => setOpen(true)}
+            onMouseEnter={() => setHovered(true)}
+            onMouseLeave={() => setHovered(false)}
+            onClick={() => setPinned(true)}
           >
             {label}
           </label>
@@ -70,7 +72,6 @@ export function Field({ label, hint, help, error, children }: FieldProps) {
         id: controlId,
         ...(describedBy ? { 'aria-describedby': describedBy } : {}),
         ...(error ? { 'aria-invalid': true as const } : {}),
-        ...(help ? { onFocus: () => setOpen(true), onBlur: () => setOpen(false) } : {}),
       })}
       {hint && (
         <p className="field__hint" id={hintId}>

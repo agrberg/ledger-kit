@@ -120,28 +120,36 @@ function HelpField() {
   );
 }
 
-test('Field help is hidden until the label is hovered, clicked, or the control is focused', async () => {
+test('Field help opens on hover or a label click, and not when the control is focused', async () => {
   const user = userEvent.setup();
   render(<HelpField />);
   const help = screen.getByText('Taxed on interest only.');
+  const label = screen.getByText('Local tax rate (%)');
   expect(help).not.toBeVisible();
   expect(screen.getByLabelText('Local tax rate (%)')).toHaveAccessibleDescription('Taxed on interest only.');
 
-  await user.hover(screen.getByText('Local tax rate (%)'));
+  await user.tab();
+  expect(screen.getByLabelText('Local tax rate (%)')).toHaveFocus();
+  expect(help, 'focus alone does not open it').not.toBeVisible();
+
+  await user.hover(label);
   expect(help).toBeVisible();
-  await user.unhover(screen.getByText('Local tax rate (%)'));
+  await user.unhover(label);
   expect(help).not.toBeVisible();
 
-  await user.click(screen.getByText('Local tax rate (%)'));
+  await user.click(label);
   expect(help).toBeVisible();
-  await user.unhover(screen.getByText('Local tax rate (%)'));
-  expect(help, 'stays open while the control has focus').toBeVisible();
+  await user.unhover(label);
+  expect(help, 'a click keeps it open after the pointer leaves').toBeVisible();
 
+  await user.click(screen.getByLabelText('Local tax rate (%)'));
+  expect(help, 'clicking into the control closes it').not.toBeVisible();
+
+  await user.click(label);
   await user.keyboard('{Escape}');
   expect(help).not.toBeVisible();
-  await user.tab();
-  await user.tab({ shift: true });
-  expect(help, 'focus opens it again').toBeVisible();
+
+  await user.click(label);
   await user.click(screen.getByRole('button', { name: 'Elsewhere' }));
   expect(help).not.toBeVisible();
 });
