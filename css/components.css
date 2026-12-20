@@ -139,6 +139,8 @@
   }
 
   .field__label--help {
+    display: block;
+    width: fit-content;
     text-decoration: underline dashed var(--ink-muted);
     text-underline-offset: 0.25em;
     cursor: help;
@@ -266,7 +268,7 @@
     font-family: var(--font-chrome);
     font-size: 0.85rem;
     text-align: left;
-    vertical-align: top;
+    vertical-align: middle;
   }
 
   .ledger-table thead th {
@@ -355,6 +357,45 @@
   .button:disabled {
     cursor: not-allowed;
     opacity: 0.6;
+  }
+
+  .button:where(:not(:disabled)):hover {
+    background: color-mix(in srgb, var(--paper-raised) 88%, var(--ink));
+  }
+
+  /* A toggle is a label around a visually hidden checkbox or radio. It looks like a button, and pressed in while checked. */
+  .toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    cursor: pointer;
+  }
+
+  .toggle input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .toggle:has(input:focus-visible) {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .toggle:has(input:disabled) {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  .button:where(:not(:disabled)):active,
+  .button[aria-pressed='true'],
+  .toggle:has(input:checked) {
+    border-color: var(--ink);
+    background: color-mix(in srgb, var(--paper-raised) 78%, var(--ink));
+    box-shadow: inset 0 2px 4px color-mix(in srgb, var(--ink) 45%, transparent);
   }
 
   .button--quiet {
