@@ -359,7 +359,7 @@
     opacity: 0.6;
   }
 
-  .button:where(:not(:disabled)):hover {
+  .button:where(:not(:disabled, .button--quiet)):hover {
     background: color-mix(in srgb, var(--paper-raised) 88%, var(--ink));
   }
 
@@ -390,7 +390,7 @@
     opacity: 0.6;
   }
 
-  .button:where(:not(:disabled)):active,
+  .button:where(:not(:disabled, .button--quiet)):active,
   .button[aria-pressed='true'],
   .toggle:has(input:checked) {
     border-color: var(--ink);
@@ -401,6 +401,10 @@
   .button--quiet {
     border-color: transparent;
     background: transparent;
+  }
+
+  .button--quiet:hover {
+    text-decoration: underline;
   }
 
   .help-term {
