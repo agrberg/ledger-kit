@@ -392,6 +392,7 @@
 
   .button:where(:not(:disabled, .button--quiet)):active,
   .button[aria-pressed='true'],
+  .button--copy[data-copied='true'],
   .toggle:has(input:checked) {
     border-color: var(--ink);
     background: color-mix(in srgb, var(--paper-raised) 78%, var(--ink));

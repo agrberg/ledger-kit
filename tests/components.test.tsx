@@ -164,8 +164,11 @@ test('Field without help has no popover and a plain label', () => {
 test('CopyButton reads Copied in place of its label and keeps the label as a hidden sizer', () => {
   const { rerender, container } = render(<CopyButton label="Copy link" copied={false} onClick={() => {}} />);
   expect(screen.getByRole('button', { name: 'Copy link' })).toHaveClass('button', 'button--copy');
+  expect(screen.getByRole('button', { name: 'Copy link' })).not.toHaveAttribute('data-copied');
   rerender(<CopyButton label="Copy link" copied onClick={() => {}} />);
   expect(screen.getByRole('button', { name: 'Copied' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Copied' })).toHaveAttribute('data-copied', 'true');
+  expect(screen.getByRole('button', { name: 'Copied' })).not.toHaveAttribute('aria-pressed');
   expect(screen.queryByRole('button', { name: 'Copy link' })).toBeNull();
   expect(container.querySelector('.button__sizer')).toHaveAttribute('aria-hidden', 'true');
   expect(container.querySelector('.button__sizer')).toHaveTextContent('Copy link');

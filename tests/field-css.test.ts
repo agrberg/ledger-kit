@@ -16,6 +16,7 @@ test('a pressed toggle, a pressed button, and a button being clicked share one r
   expect(rule, 'no pressed rule for .toggle').toBeDefined();
   expect(rule).toContain('.button:where(:not(:disabled, .button--quiet)):active');
   expect(rule).toContain(".button[aria-pressed='true']");
+  expect(rule).toContain(".button--copy[data-copied='true']");
   expect(rule).toContain('inset');
 });
 
