@@ -20,11 +20,15 @@
     "./contrast": "./src/contrast.ts"
   },
   "scripts": {
-    "lint": "oxlint --deny-warnings",
+    "all": "npm run check",
+    "check": "npm run format:check && npm run lint && npm test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "lint": "oxlint --deny-warnings",
     "typecheck": "tsc -p tsconfig.json",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
   },
   "peerDependencies": {
     "react": "^19.3.1",
@@ -42,6 +46,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.3.0",
+    "@vitest/coverage-v8": "^5.1.2",
     "jsdom": "^31.3.0",
     "oxlint": "^1.71.0",
     "prettier": "^3.9.5",
@@ -53,5 +58,9 @@
   },
   "allowScripts": {
     "fsevents@2.3.3": true
+  },
+  "license": "MIT",
+  "engines": {
+    "node": "^26.0.0"
   }
 }
