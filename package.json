@@ -6,6 +6,7 @@
   "type": "module",
   "files": [
     "css",
+    "kit",
     "src"
   ],
   "exports": {
@@ -17,7 +18,18 @@
       "default": "./src/vite.js"
     },
     "./theme-init.js": "./src/theme-init.js",
-    "./contrast": "./src/contrast.ts"
+    "./contrast": "./src/contrast.ts",
+    "./kit/csp": {
+      "types": "./kit/csp.d.ts",
+      "default": "./kit/csp.js"
+    },
+    "./kit/vitest": {
+      "types": "./kit/vitest.d.ts",
+      "default": "./kit/vitest.js"
+    },
+    "./kit/prettier": "./kit/prettier.json",
+    "./kit/oxlintrc": "./kit/oxlintrc.json",
+    "./kit/tsconfig.base.json": "./kit/tsconfig.base.json"
   },
   "scripts": {
     "all": "npm run check",
