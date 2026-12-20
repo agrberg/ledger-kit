@@ -1,6 +1,7 @@
 {
   "name": "ledger-theme",
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "private": true,
   "description": "Paper-and-ink IRS-form theme: tokens, CSS, and a few React primitives.",
   "type": "module",
   "files": [
