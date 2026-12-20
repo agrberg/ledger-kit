@@ -147,6 +147,8 @@
     color: var(--ink);
     font-family: var(--font-figures);
     font-variant-numeric: tabular-nums;
+    /* Browsers ignore line-height on a native select, so a select and an input differ in height unless it is set. */
+    height: 2.5rem;
   }
 
   .field input:disabled,
