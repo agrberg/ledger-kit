@@ -44,6 +44,11 @@ test('a help term is the same color as its text with a grey dashed underline', (
   expect(rule).toContain('text-decoration: underline dashed var(--ink-muted)');
 });
 
+test('a help term is at least 24px tall so it meets the WCAG touch-target minimum', () => {
+  const rule = css.split('}').find((block) => block.includes('.help-term {'));
+  expect(rule).toMatch(/min-height:\s*24px;/);
+});
+
 test('a copy button stacks its hidden idle label under the visible one so the width never changes', () => {
   const copy = css.split('}').find((block) => block.includes('.button--copy {'));
   expect(copy).toMatch(/display:\s*inline-grid;/);
