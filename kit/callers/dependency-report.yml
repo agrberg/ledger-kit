@@ -1,0 +1,18 @@
+name: Dependency report
+
+on:
+  pull_request:
+  schedule:
+    - cron: '17 13 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dependency-report-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  report:
+    uses: agrberg/ledger-kit/.github/workflows/app-dependency-report.yml@v2
