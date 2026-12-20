@@ -7,7 +7,7 @@ Apps use Tailwind v4 and Vite. The package ships source with no build step, so t
 ## Setup
 
 ```sh
-npm install ledger-theme    # file:../ledger-theme while the package is local
+npm install "git+https://github.com/agrberg/ledger-theme.git#v1.0.0"
 ```
 
 `vite.config.ts`:
