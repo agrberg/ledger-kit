@@ -29,29 +29,45 @@
     },
     "./kit/prettier": "./kit/prettier.json",
     "./kit/oxlintrc": "./kit/oxlintrc.json",
-    "./kit/tsconfig.base.json": "./kit/tsconfig.base.json"
+    "./kit/tsconfig.base.json": "./kit/tsconfig.base.json",
+    "./kit/playwright": {
+      "types": "./kit/playwright.d.ts",
+      "default": "./kit/playwright.js"
+    }
   },
   "scripts": {
     "all": "npm run check",
     "check": "npm run format:check && npm run lint && npm test",
+    "e2e": "playwright test --grep-invert @a11y",
+    "e2e:a11y": "playwright test --grep @a11y",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "oxlint --deny-warnings",
-    "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage"
+    "typecheck": "tsc -p tsconfig.json"
   },
   "peerDependencies": {
     "react": "^19.3.1",
-    "vite": "^8.1.1"
+    "vite": "^8.1.1",
+    "@playwright/test": "^1.66.1",
+    "@axe-core/playwright": "^4.14.1"
   },
   "peerDependenciesMeta": {
     "vite": {
       "optional": true
+    },
+    "@playwright/test": {
+      "optional": true
+    },
+    "@axe-core/playwright": {
+      "optional": true
     }
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.6.1",
