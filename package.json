@@ -5,6 +5,7 @@
   "description": "Paper-and-ink IRS-form theme: tokens, CSS, and a few React primitives.",
   "type": "module",
   "files": [
+    "bin",
     "css",
     "kit",
     "src"
@@ -33,6 +34,10 @@
     "./kit/playwright": {
       "types": "./kit/playwright.d.ts",
       "default": "./kit/playwright.js"
+    },
+    "./kit/sync": {
+      "types": "./kit/sync.d.ts",
+      "default": "./kit/sync.js"
     }
   },
   "scripts": {
@@ -90,5 +95,8 @@
   "license": "MIT",
   "engines": {
     "node": "^26.0.0"
+  },
+  "bin": {
+    "ledger-kit": "./bin/ledger-kit.js"
   }
 }
