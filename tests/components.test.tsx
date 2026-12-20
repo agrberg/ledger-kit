@@ -108,3 +108,46 @@ test('ThemeToggle works where matchMedia is missing', () => {
   render(<ThemeToggle />);
   expect(screen.getByRole('button', { name: 'Dark mode' })).toBeInTheDocument();
 });
+
+function HelpField() {
+  return (
+    <div>
+      <Field label="Local tax rate (%)" help="Taxed on interest only.">
+        {(control) => <input {...control} />}
+      </Field>
+      <button type="button">Elsewhere</button>
+    </div>
+  );
+}
+
+test('Field help is hidden until the label is hovered, clicked, or the control is focused', async () => {
+  const user = userEvent.setup();
+  render(<HelpField />);
+  const help = screen.getByText('Taxed on interest only.');
+  expect(help).not.toBeVisible();
+  expect(screen.getByLabelText('Local tax rate (%)')).toHaveAccessibleDescription('Taxed on interest only.');
+
+  await user.hover(screen.getByText('Local tax rate (%)'));
+  expect(help).toBeVisible();
+  await user.unhover(screen.getByText('Local tax rate (%)'));
+  expect(help).not.toBeVisible();
+
+  await user.click(screen.getByText('Local tax rate (%)'));
+  expect(help).toBeVisible();
+  await user.unhover(screen.getByText('Local tax rate (%)'));
+  expect(help, 'stays open while the control has focus').toBeVisible();
+
+  await user.keyboard('{Escape}');
+  expect(help).not.toBeVisible();
+  await user.tab();
+  await user.tab({ shift: true });
+  expect(help, 'focus opens it again').toBeVisible();
+  await user.click(screen.getByRole('button', { name: 'Elsewhere' }));
+  expect(help).not.toBeVisible();
+});
+
+test('Field without help has no popover and a plain label', () => {
+  render(<Field label="Name">{(control) => <input {...control} />}</Field>);
+  expect(screen.queryByRole('tooltip', { hidden: true })).toBeNull();
+  expect(screen.getByText('Name').closest('label')).not.toHaveClass('field__label--help');
+});

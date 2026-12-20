@@ -134,6 +134,33 @@
     font-weight: 600;
   }
 
+  .field__label-wrap {
+    position: relative;
+  }
+
+  .field__label--help {
+    text-decoration: underline dashed var(--ink-muted);
+    text-underline-offset: 0.25em;
+    cursor: help;
+  }
+
+  .field__label-wrap > .field__help {
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    left: 0;
+    z-index: 10;
+    max-width: none;
+    margin: 0 0 0.25rem;
+    padding-right: 0.75rem;
+    font-style: normal;
+    line-height: 1.4;
+  }
+
+  .field__label-wrap > .field__help[hidden] {
+    display: none;
+  }
+
   .field__input,
   .field input:not([type='checkbox']):not([type='radio']),
   .field select {

@@ -77,15 +77,17 @@ Inputs and selects inside a `.field` take the form styling from the cell. A chec
 import { Field, FieldGroup, LineRow, PartHeader, ResultStamp, SiteHeader, ThemeToggle } from 'ledger-theme';
 ```
 
-| Component     | Props                                                                                                                                                     |
-| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `PartHeader`  | `part: string`, `title: string`                                                                                                                           |
-| `Field`       | `label`, `hint?`, `error?`, `children: (control) => ReactNode`. Spread `control` onto the input. It carries `id`, `aria-describedby`, and `aria-invalid`. |
-| `FieldGroup`  | `hint?`, `children: (hintId) => ReactNode`                                                                                                                |
-| `LineRow`     | `number`, `label`, `value`                                                                                                                                |
-| `ResultStamp` | `tone: 'pass' \| 'fail' \| 'note'`, `word`, `icon?`, `margin?`                                                                                            |
-| `SiteHeader`  | `heading`, `subtitle?`, `children?` rendered as the nav                                                                                                   |
-| `ThemeToggle` | none                                                                                                                                                      |
+| Component    | Props                                                                                                                                                              |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `PartHeader` | `part: string`, `title: string`                                                                                                                                    |
+| `Field`      | `label`, `hint?`, `help?`, `error?`, `children: (control) => ReactNode`. Spread `control` onto the input. It carries `id`, `aria-describedby`, and `aria-invalid`. |
+
+`help` is a longer explanation. The label gets a dashed underline, and the text shows in a popover above it on hover, on click or tap, and while the control has focus. Escape or a click elsewhere closes it. The popover is also in `aria-describedby`.
+| `FieldGroup` | `hint?`, `children: (hintId) => ReactNode` |
+| `LineRow` | `number`, `label`, `value` |
+| `ResultStamp` | `tone: 'pass' \| 'fail' \| 'note'`, `word`, `icon?`, `margin?` |
+| `SiteHeader` | `heading`, `subtitle?`, `children?` rendered as the nav |
+| `ThemeToggle` | none |
 
 The components import nothing from an app. Content comes in through props.
 
