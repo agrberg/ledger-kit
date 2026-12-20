@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, expect, test, vi } from 'vitest';
 import {
+  CopyButton,
   Field,
   FieldGroup,
   LineRow,
@@ -158,4 +159,22 @@ test('Field without help has no popover and a plain label', () => {
   render(<Field label="Name">{(control) => <input {...control} />}</Field>);
   expect(screen.queryByRole('tooltip', { hidden: true })).toBeNull();
   expect(screen.getByText('Name').closest('label')).not.toHaveClass('field__label--help');
+});
+
+test('CopyButton reads Copied in place of its label and keeps the label as a hidden sizer', () => {
+  const { rerender, container } = render(<CopyButton label="Copy link" copied={false} onClick={() => {}} />);
+  expect(screen.getByRole('button', { name: 'Copy link' })).toHaveClass('button', 'button--copy');
+  rerender(<CopyButton label="Copy link" copied onClick={() => {}} />);
+  expect(screen.getByRole('button', { name: 'Copied' })).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Copy link' })).toBeNull();
+  expect(container.querySelector('.button__sizer')).toHaveAttribute('aria-hidden', 'true');
+  expect(container.querySelector('.button__sizer')).toHaveTextContent('Copy link');
+});
+
+test('CopyButton calls onClick', async () => {
+  const user = userEvent.setup();
+  const onClick = vi.fn();
+  render(<CopyButton label="Copy link" copied={false} onClick={onClick} />);
+  await user.click(screen.getByRole('button', { name: 'Copy link' }));
+  expect(onClick).toHaveBeenCalledTimes(1);
 });

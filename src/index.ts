@@ -1,3 +1,4 @@
+export { CopyButton } from './components/CopyButton.tsx';
 export { Field, FieldGroup } from './components/Field.tsx';
 export { LineRow } from './components/LineRow.tsx';
 export { PartHeader } from './components/PartHeader.tsx';

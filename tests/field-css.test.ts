@@ -36,3 +36,18 @@ test('a quiet button has no tint or pressed look, only an underline on hover', (
   expect(quietHover, 'no hover rule for .button--quiet').toBeDefined();
   expect(quietHover).toContain('text-decoration: underline');
 });
+
+test('a help term is the same color as its text with a grey dashed underline', () => {
+  const rule = css.split('}').find((block) => block.includes('.help-term {'));
+  expect(rule).toMatch(/color:\s*inherit;/);
+  expect(rule).toContain('text-decoration: underline dashed var(--ink-muted)');
+});
+
+test('a copy button stacks its hidden idle label under the visible one so the width never changes', () => {
+  const copy = css.split('}').find((block) => block.includes('.button--copy {'));
+  expect(copy).toMatch(/display:\s*inline-grid;/);
+  const stacked = css.split('}').find((block) => block.includes('.button--copy > * {'));
+  expect(stacked).toMatch(/grid-area:\s*1\s*\/\s*1;/);
+  const sizer = css.split('}').find((block) => block.includes('.button__sizer {'));
+  expect(sizer).toMatch(/visibility:\s*hidden;/);
+});
