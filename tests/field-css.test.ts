@@ -57,3 +57,12 @@ test('a copy button stacks its hidden idle label under the visible one so the wi
   const sizer = css.split('}').find((block) => block.includes('.button__sizer {'));
   expect(sizer).toMatch(/visibility:\s*hidden;/);
 });
+
+test('a table total row in a tfoot has a heavy rule above it and none below', () => {
+  const rule = css.split('}').find((block) => block.includes('.ledger-table tfoot td'));
+  expect(rule, 'no rule for .ledger-table tfoot').toBeDefined();
+  expect(rule).toContain('.ledger-table tfoot th');
+  expect(rule).toContain('border-top: 2px solid var(--ink)');
+  expect(rule).toContain('border-bottom: none');
+  expect(rule).toMatch(/font-weight:\s*700/);
+});
