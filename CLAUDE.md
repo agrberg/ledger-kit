@@ -4,7 +4,7 @@ Guidance for Claude Code when working in this repository.
 
 ## What this is
 
-A public theme package (`agrberg/ledger-kit`): design tokens, plain CSS, and a few React components. Apps install it from a git tag and compile the source themselves. There is no build step.
+The shared toolkit for the ledger financial apps (`agrberg/ledger-kit`), public. It holds the paper-and-ink theme (design tokens, plain CSS, a few React components), the Node tooling the apps share (configs, Playwright and screenshot helpers, reusable workflows), and `ledger-kit new`, `sync`, and `check`, which start an app and keep its shared files in step. Tax figures and the tax engine live in `agrberg/ledger-tax`, not here. Apps install the kit from a git tag and compile the source themselves. There is no build step.
 
 ## Repository is public
 
