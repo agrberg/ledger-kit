@@ -557,10 +557,18 @@
     background: var(--marker-fill);
   }
 
+  /* The name sizes to its text, so a long one takes its own line and the actions wrap below it. */
   .scenarios__name {
-    flex: 1;
+    flex: 1 1 auto;
+    min-width: 0;
     text-align: left;
     overflow-wrap: break-word;
+  }
+
+  .scenarios__actions {
+    display: flex;
+    gap: 0.25rem;
+    margin-left: auto;
   }
 
   .scenarios__name[aria-current='true'] {
@@ -577,6 +585,10 @@
     .scenarios__name {
       flex: none;
       width: 100%;
+    }
+
+    .scenarios__actions {
+      margin-left: 0;
     }
   }
 
