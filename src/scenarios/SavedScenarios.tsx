@@ -68,15 +68,17 @@ export function SavedScenarios<T>({
               >
                 {n}
               </button>
-              <button type="button" className="button" onClick={() => onUpdate(n)}>
-                Update
-              </button>
-              <button type="button" className="button" aria-label={`Rename ${n}`} onClick={() => onRename(n)}>
-                Rename
-              </button>
-              <button type="button" className="button" aria-label={`Delete ${n}`} onClick={() => onDelete(n)}>
-                Delete
-              </button>
+              <div className="scenarios__actions">
+                <button type="button" className="button" onClick={() => onUpdate(n)}>
+                  Update
+                </button>
+                <button type="button" className="button" aria-label={`Rename ${n}`} onClick={() => onRename(n)}>
+                  Rename
+                </button>
+                <button type="button" className="button" aria-label={`Delete ${n}`} onClick={() => onDelete(n)}>
+                  Delete
+                </button>
+              </div>
             </li>
           ))}
         </ul>
