@@ -11,15 +11,17 @@
     "build": "tsc -b && vite build",
     "check": "npm run format:check && npm run lint && npm run build && npm test",
     "dev": "vite",
-    "e2e:a11y": "playwright test --grep @a11y",
     "e2e": "playwright test --grep-invert @a11y",
+    "e2e:a11y": "playwright test --grep @a11y",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "oxlint --deny-warnings",
     "preview": "vite preview",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "visual": "playwright test -c playwright.visual.config.ts",
+    "visual:update": "playwright test -c playwright.visual.config.ts --update-snapshots"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",

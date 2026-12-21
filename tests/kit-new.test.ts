@@ -15,6 +15,8 @@ test('a new app has the app files, the managed files, and no placeholder left ov
     'package.json',
     'src/App.tsx',
     'e2e/a11y.spec.ts',
+    'visual/pages.spec.ts',
+    'playwright.visual.config.ts',
     '.gitignore',
     '.prettierignore',
     '.npmrc',
