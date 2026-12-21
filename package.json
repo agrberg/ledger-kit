@@ -5,7 +5,9 @@
   "description": "Paper-and-ink IRS-form theme: tokens, CSS, and a few React primitives.",
   "type": "module",
   "files": [
+    "bin",
     "css",
+    "kit",
     "src"
   ],
   "exports": {
@@ -17,29 +19,70 @@
       "default": "./src/vite.js"
     },
     "./theme-init.js": "./src/theme-init.js",
-    "./contrast": "./src/contrast.ts"
+    "./contrast": "./src/contrast.ts",
+    "./kit/csp": {
+      "types": "./kit/csp.d.ts",
+      "default": "./kit/csp.js"
+    },
+    "./kit/vitest": {
+      "types": "./kit/vitest.d.ts",
+      "default": "./kit/vitest.js"
+    },
+    "./kit/prettier": "./kit/prettier.json",
+    "./kit/oxlintrc": "./kit/oxlintrc.json",
+    "./kit/tsconfig.base.json": "./kit/tsconfig.base.json",
+    "./kit/playwright": {
+      "types": "./kit/playwright.d.ts",
+      "default": "./kit/playwright.js"
+    },
+    "./kit/sync": {
+      "types": "./kit/sync.d.ts",
+      "default": "./kit/sync.js"
+    },
+    "./kit/new": {
+      "types": "./kit/new.d.ts",
+      "default": "./kit/new.js"
+    },
+    "./kit/visual": {
+      "types": "./kit/visual.d.ts",
+      "default": "./kit/visual.js"
+    }
   },
   "scripts": {
     "all": "npm run check",
     "check": "npm run format:check && npm run lint && npm test",
+    "e2e": "playwright test --grep-invert @a11y",
+    "e2e:a11y": "playwright test --grep @a11y",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "oxlint --deny-warnings",
-    "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage"
+    "typecheck": "tsc -p tsconfig.json",
+    "visual": "playwright test -c playwright.visual.config.ts",
+    "visual:update": "playwright test -c playwright.visual.config.ts --update-snapshots"
   },
   "peerDependencies": {
     "react": "^19.3.1",
-    "vite": "^8.1.1"
+    "vite": "^8.1.1",
+    "@playwright/test": "^1.66.1",
+    "@axe-core/playwright": "^4.14.1"
   },
   "peerDependenciesMeta": {
     "vite": {
       "optional": true
+    },
+    "@playwright/test": {
+      "optional": true
+    },
+    "@axe-core/playwright": {
+      "optional": true
     }
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.6.1",
@@ -62,5 +105,8 @@
   "license": "MIT",
   "engines": {
     "node": "^26.0.0"
+  },
+  "bin": {
+    "ledger-kit": "./bin/ledger-kit.js"
   }
 }

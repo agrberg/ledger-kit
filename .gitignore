@@ -4,3 +4,7 @@ coverage
 *.local
 .claude
 .DS_Store
+dist-fixture
+test-results
+playwright-report
+visual/*-snapshots
