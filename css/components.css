@@ -524,6 +524,70 @@
     gap: 0.5rem;
     margin-top: 1rem;
   }
+
+  /* Saved scenarios: a name field, then one row per scenario. Below 40rem each row is a bordered card. */
+
+  .scenarios__save {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .scenarios__empty {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.875rem;
+  }
+
+  .scenarios__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .scenarios__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.5rem 0.25rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .scenarios__item:has([aria-current='true']) {
+    background: var(--marker-fill);
+  }
+
+  .scenarios__name {
+    flex: 1;
+    text-align: left;
+    overflow-wrap: break-word;
+  }
+
+  .scenarios__name[aria-current='true'] {
+    font-weight: 700;
+  }
+
+  @media (max-width: 39.999rem) {
+    .scenarios__item {
+      margin-bottom: 0.5rem;
+      padding: 0.5rem;
+      border: 1px solid var(--border);
+    }
+
+    .scenarios__name {
+      flex: none;
+      width: 100%;
+    }
+  }
+
+  .scenarios__message {
+    margin: 0;
+  }
+
+  .button--danger {
+    border-color: var(--fail);
+    color: var(--fail);
+  }
 }
 
 @media print {
