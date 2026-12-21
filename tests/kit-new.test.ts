@@ -28,7 +28,7 @@ test('a new app has the app files, the managed files, and no placeholder left ov
   for (const path of written) expect(readFileSync(join(directory, path), 'utf8'), path).not.toMatch(/__[A-Z_]+__/);
   const manifest = JSON.parse(readFileSync(join(directory, 'package.json'), 'utf8'));
   expect(manifest.name).toBe('tax-demo');
-  expect(manifest.dependencies['ledger-theme']).toBe('file:kit.tgz');
+  expect(manifest.dependencies['ledger-kit']).toBe('file:kit.tgz');
   expect(readFileSync(join(directory, 'index.html'), 'utf8')).toContain('<title>Tax Demo</title>');
   expect(check(directory, () => {})).toBe(0);
 });
