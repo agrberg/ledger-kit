@@ -602,6 +602,30 @@
     font-weight: 600;
   }
 
+  /* A number box with an optional prefix and suffix inside it, such as $ before and % after. */
+
+  .number-input {
+    position: relative;
+    display: block;
+  }
+
+  .number-input__affix {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink-muted);
+    font-family: var(--font-figures);
+    pointer-events: none;
+  }
+
+  .number-input__affix--prefix {
+    left: 0.5rem;
+  }
+
+  .number-input__affix--suffix {
+    right: 0.5rem;
+  }
+
   .button--danger {
     border-color: var(--fail);
     color: var(--fail);
