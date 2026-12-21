@@ -19,11 +19,14 @@ npm test               # all vitest tests
 npm run test:coverage  # vitest with a V8 coverage report
 npm run lint           # oxlint; a warning fails like an error
 npm run typecheck      # tsc --noEmit
+npm run e2e            # Playwright suite; run after a CSS or component change
+npm run e2e:a11y       # axe scan; informational in CI
+npm run visual         # compares fixture screenshots; baselines are not committed, so run visual:update before the change
 npm run format         # prettier --write
 npm run format:check
 ```
 
-Before you finish a change, run `format:check`, `lint`, `typecheck`, and `test`. CI runs the same four on pull requests.
+Before you finish a change, run `format:check`, `lint`, `typecheck`, and `test`. CI runs those four on pull requests, plus `e2e` and the informational `e2e:a11y`.
 
 ## Conventions
 

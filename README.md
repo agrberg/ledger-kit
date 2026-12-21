@@ -16,7 +16,7 @@ Apps use Tailwind v4 and Vite. The package ships source with no build step, so t
 ## Start a new app
 
 ```sh
-npx --package "git+https://github.com/agrberg/ledger-kit.git#v2.0.0" ledger-kit new my-app
+npx --package "git+https://github.com/agrberg/ledger-kit.git#v2" ledger-kit new my-app
 cd my-app && npm install && npm run all
 ```
 
@@ -29,8 +29,10 @@ Tokens, plain CSS classes, and a few React components that emit those classes: i
 ### Use it in an existing app
 
 ```sh
-npm install "git+https://github.com/agrberg/ledger-kit.git#v2.0.0"
+npm install "git+https://github.com/agrberg/ledger-kit.git#v2"
 ```
+
+`v2` is a tag that moves with each 2.x release. An app pins an exact tag such as `v2.3.0` to stay put until it chooses to bump.
 
 `vite.config.ts`:
 
@@ -103,22 +105,22 @@ Inputs and selects inside a `.field` take the form styling from the cell. A chec
 import { CopyButton, Field, FieldGroup, LineRow, PartHeader, ResultStamp, SiteHeader, ThemeToggle } from 'ledger-kit';
 ```
 
-| Component    | Props                                                                                                                                                              |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `PartHeader` | `part: string`, `title: string`                                                                                                                                    |
-| `CopyButton` | `label`, `copied`, `onClick`. Reads "Copied" in place of the label while `copied`, and stays the same width.                                                       |
-| `Field`      | `label`, `hint?`, `help?`, `error?`, `children: (control) => ReactNode`. Spread `control` onto the input. It carries `id`, `aria-describedby`, and `aria-invalid`. |
+| Component         | Props                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `PartHeader`      | `part: string`, `title: string`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `CopyButton`      | `label`, `copied`, `onClick`. Reads "Copied" in place of the label while `copied`, and stays the same width.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `Field`           | `label`, `hint?`, `help?`, `error?`, `children: (control) => ReactNode`. Spread `control` onto the input. It carries `id`, `aria-describedby`, and `aria-invalid`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `FieldGroup`      | `hint?`, `children: (hintId) => ReactNode`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `LineRow`         | `number`, `label`, `value`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `Modal`           | `open`, `onClose`, `labelledBy?`, `className?`, `header?`, `footer?`, `children`. A native `<dialog>` opened with `showModal()`: Esc closes it, a backdrop click does not, and page scroll is locked while it is open. A `header` or `footer` pins that region and scrolls only the body. `useModalContainer()` returns the dialog element, so a child can portal a dropdown into it instead of the inert `document.body`.                                                                                                                                                                                                                               |
+| `ScenarioManager` | `current`, `store`, `selectedName`, `onSelectedNameChange`, `onLoad`, `noun?`. Saved scenarios of any object type: a name field, a list with Update, Rename and Delete, and the confirmations in a `Modal`. `noun` is what the confirmations call the values (default "form").                                                                                                                                                                                                                                                                                                                                                                           |
+| `SavedScenarios`  | The list on its own, for an app that handles the actions itself: `scenarios`, `selectedName`, `onSave`, `onLoad`, `onDelete`, `onRename`, `onUpdate`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `NumberInput`     | `value: number \| null`, `onValue`, `decimals?` (default 0), `allowNegative?`, `allowBlank?`, `prefix?`, `suffix?`, plus any input attribute. A text box that holds only a number: letters are ignored, digits after the point stop at `decimals`, a minus needs `allowNegative`, and a pasted `$85,000` reads as 85000. Shows the number pad on a phone (the full keyboard with `allowNegative`, since iOS's number pad has no minus). `prefix` and `suffix` such as `$` and `%` sit inside the box and are not part of the value. With neither it renders a bare `<input>`, with no wrapper and no class, so it takes the styling of its surroundings. |
+| `ResultStamp`     | `tone: 'pass' \| 'fail' \| 'note'`, `word`, `icon?`, `margin?`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `SiteHeader`      | `heading`, `subtitle?`, `children?` rendered as the nav                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `ThemeToggle`     | none                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 
 `help` is a longer explanation. The label gets a dashed underline, and the text shows in a popover above it on hover and on click or tap. A click stays open until Escape or a click elsewhere, including into the control. Focusing the control does not open it. The popover is also in `aria-describedby`.
-| `FieldGroup` | `hint?`, `children: (hintId) => ReactNode` |
-| `LineRow` | `number`, `label`, `value` |
-| `Modal` | `open`, `onClose`, `labelledBy?`, `className?`, `header?`, `footer?`, `children`. A native `<dialog>` opened with `showModal()`: Esc closes it, a backdrop click does not, and page scroll is locked while it is open. A `header` or `footer` pins that region and scrolls only the body. `useModalContainer()` returns the dialog element, so a child can portal a dropdown into it instead of the inert `document.body`. |
-| `ScenarioManager` | `current`, `store`, `selectedName`, `onSelectedNameChange`, `onLoad`, `noun?`. Saved scenarios of any object type: a name field, a list with Update, Rename and Delete, and the confirmations in a `Modal`. `noun` is what the confirmations call the values (default "form"). |
-| `SavedScenarios` | The list on its own, for an app that handles the actions itself: `scenarios`, `selectedName`, `onSave`, `onLoad`, `onDelete`, `onRename`, `onUpdate`. |
-| `NumberInput` | `value: number \| null`, `onValue`, `decimals?` (default 0), `allowNegative?`, `allowBlank?`, `prefix?`, `suffix?`, plus any input attribute. A text box that holds only a number: letters are ignored, digits after the point stop at `decimals`, a minus needs `allowNegative`, and a pasted `$85,000` reads as 85000. Shows the number pad on a phone (the full keyboard with `allowNegative`, since iOS's number pad has no minus). `prefix` and `suffix` such as `$` and `%` sit inside the box and are not part of the value. With neither it renders a bare `<input>`, with no wrapper and no class, so it takes the styling of its surroundings. |
-| `ResultStamp` | `tone: 'pass' \| 'fail' \| 'note'`, `word`, `icon?`, `margin?` |
-| `SiteHeader` | `heading`, `subtitle?`, `children?` rendered as the nav |
-| `ThemeToggle` | none |
 
 The components import nothing from an app. Content comes in through props.
 
@@ -163,8 +165,11 @@ The reusable workflows are `.github/workflows/app-ci.yml`, `app-deploy.yml`, and
 ## Development
 
 ```sh
-npm test              # contrast, theme-init, plugin, and component tests
+npm test              # contrast, theme-init, plugin, CSS, scaffold, and component tests
 npm run lint
 npm run typecheck
 npm run format:check
+npm run e2e           # Playwright suite on a fixture page
+npm run e2e:a11y      # axe scan; informational in CI
+npm run visual        # compare fixture screenshots; run npm run visual:update first to capture the baseline
 ```
