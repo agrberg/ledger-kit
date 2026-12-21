@@ -165,6 +165,7 @@ The reusable workflows are `.github/workflows/app-ci.yml`, `app-deploy.yml`, and
 ## Development
 
 ```sh
+npm run check         # format:check, lint, typecheck, and test together
 npm test              # contrast, theme-init, plugin, CSS, scaffold, and component tests
 npm run lint
 npm run typecheck

@@ -50,7 +50,7 @@
   },
   "scripts": {
     "all": "npm run check",
-    "check": "npm run format:check && npm run lint && npm test",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test",
     "e2e": "playwright test --grep-invert @a11y",
     "e2e:a11y": "playwright test --grep @a11y",
     "format": "prettier --write .",

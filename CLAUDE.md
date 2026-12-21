@@ -16,6 +16,7 @@ The shared toolkit for the ledger financial apps (`agrberg/ledger-kit`), public.
 ```bash
 npm ci
 npm test               # all vitest tests
+npm run check          # format:check, lint, typecheck, and test together
 npm run test:coverage  # vitest with a V8 coverage report
 npm run lint           # oxlint; a warning fails like an error
 npm run typecheck      # tsc --noEmit
@@ -26,7 +27,7 @@ npm run format         # prettier --write
 npm run format:check
 ```
 
-Before you finish a change, run `format:check`, `lint`, `typecheck`, and `test`. CI runs those four on pull requests, plus `e2e` and the informational `e2e:a11y`.
+Before you finish a change, run `npm run check`. CI runs its four steps on pull requests, plus `e2e` and the informational `e2e:a11y`.
 
 ## Conventions
 
