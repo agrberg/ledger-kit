@@ -2,7 +2,7 @@
   "name": "ledger-kit",
   "version": "2.0.0",
   "private": true,
-  "description": "Paper-and-ink IRS-form theme: tokens, CSS, and a few React primitives.",
+  "description": "Shared toolkit for the ledger financial apps: the paper-and-ink theme, Node tooling, reusable workflows, and an app scaffold.",
   "type": "module",
   "files": [
     "bin",

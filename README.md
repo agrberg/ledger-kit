@@ -1,10 +1,32 @@
 # ledger-kit
 
-A paper-and-ink theme that looks like an IRS form: ink part headers, ruled lines, mono figures, a double-ruled site header, and a stamp for results. It ships design tokens, plain CSS classes, and a few React components that emit those classes. It has light and dark themes. The package also carries the shared Node tooling for the apps (see Tooling below).
+The shared toolkit for the ledger financial apps ([adp-worksheet](https://github.com/agrberg/adp-worksheet), [tax-equivalent-yield](https://github.com/agrberg/tax-equivalent-yield), [tax-visualizer](https://github.com/agrberg/tax-visualizer)). One package carries what every app would otherwise copy: the look, the Node standard, the CI and deploy workflows, and a scaffold that starts a new app with all of it wired.
+
+| Part                                  | What an app gets                                                                                                              |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| [Theme](#theme)                       | A paper-and-ink look like an IRS form: design tokens, plain CSS classes, and a few React components, in light and dark        |
+| [Tooling](#tooling)                   | Shared Prettier, oxlint, and TypeScript settings, a build-time CSP plugin, vitest projects, Playwright and screenshot helpers |
+| [Reusable workflows](#tooling)        | CI, deploy, and a weekly dependency report that each app calls in about ten lines                                             |
+| [Scaffold and sync](#start-a-new-app) | `ledger-kit new` creates an app, `ledger-kit sync` and `check` keep its shared files in step                                  |
+
+Tax tables, the tax engine, and the yearly update tool are not here. They live in [ledger-tax](https://github.com/agrberg/ledger-tax).
 
 Apps use Tailwind v4 and Vite. The package ships source with no build step, so the app's tooling compiles it.
 
-## Setup
+## Start a new app
+
+```sh
+npx --package "git+https://github.com/agrberg/ledger-kit.git#v2.0.0" ledger-kit new my-app
+cd my-app && npm install && npm run all
+```
+
+The new app has the theme, the tooling configs, the workflow callers, a starter page with unit, end-to-end, accessibility, and screenshot tests, and the managed block in its `CLAUDE.md`.
+
+## Theme
+
+Tokens, plain CSS classes, and a few React components that emit those classes: ink part headers, ruled lines, mono figures, a double-ruled site header, and a stamp for results.
+
+### Use it in an existing app
 
 ```sh
 npm install "git+https://github.com/agrberg/ledger-kit.git#v2.0.0"
@@ -31,7 +53,7 @@ The plugin adds a blocking `<script src>` for `theme-init.js` to `<head>`, so a 
 
 The plugin also dedupes `react` and `react-dom`. A linked copy of this package has its own React in its `node_modules`, and two copies break hooks.
 
-## Tokens
+### Tokens
 
 `ledger-kit/tokens.css` holds the palette and can be imported alone.
 
@@ -49,13 +71,17 @@ The plugin also dedupes `react` and `react-dom`. A linked copy of this package h
 
 `tests/contrast.test.ts` checks every text and border pair in light and dark. It also fails if a color token used in the component CSS is missing from the checked pairs.
 
-## Dark mode
+### Dark mode
 
 `<html data-theme="light|dark">` selects a theme. With no attribute, the page follows `prefers-color-scheme`. `dark:` utilities follow the same switch: `@custom-variant dark` matches `[data-theme='dark']`.
 
 `THEME_KEY` (`ledger-theme:theme:v1`) names the `localStorage` entry. The key keeps its original name so a choice saved before the package was renamed still applies. All apps on one origin share it, so a choice made in one app applies in the others.
 
-## Classes
+### Cascade layers
+
+The theme CSS sits in `@layer`s, and unlayered CSS beats any layer. An app rule written without a layer therefore overrides the theme whatever its specificity. Import an app stylesheet that should lose to the theme with `@import "./x.css" layer(components);`.
+
+### Classes
 
 Element rules (`body`, `a`, `:focus-visible`, `::placeholder`) sit in `@layer base`. Component classes sit in `@layer components`. Tailwind utilities override both.
 
@@ -71,7 +97,7 @@ Element rules (`body`, `a`, `:focus-visible`, `::placeholder`) sit in `@layer ba
 
 Inputs and selects inside a `.field` take the form styling from the cell. A checkbox that is a direct child of a `.field` sits beside its label.
 
-## React components
+### React components
 
 ```tsx
 import { CopyButton, Field, FieldGroup, LineRow, PartHeader, ResultStamp, SiteHeader, ThemeToggle } from 'ledger-kit';
@@ -95,13 +121,15 @@ The components import nothing from an app. Content comes in through props.
 
 `ledger-kit` also exports `THEME_KEY`, `currentTheme`, `applyTheme`, `readStoredTheme`, `storeTheme`, and `ledger-kit/contrast` holds the WCAG helpers the contrast test uses.
 
-## Cascade layers
+### What stays in the app
 
-The theme CSS sits in `@layer`s, and unlayered CSS beats any layer. An app rule written without a layer therefore overrides the theme whatever its specificity. Import an app stylesheet that should lose to the theme with `@import "./x.css" layer(components);`.
+These came from adp-worksheet and are specific to its screens, so they are not here: `.cohort-table`, `.bar--*`, `.chart*`, `.deferral-cell`, `.preset-menu`, `.check-row`, `.margin-note*`, `.tabs`, `.booklet`, `.toc`, `.worksheet`, `.field-grid*`, `.ledger-ratio`, `.ledger-status`, `.share`, `.inline-check`, `.cell-label`, `.derived`, and the `.fail-zone` forced-colors rule. Each is tied to one app's domain (a cohort table, a limit curve, a docs booklet) or to a layout that app owns.
+
+Chart colors are app-specific as well. Check any new chart color against both paper tones.
 
 ## Tooling
 
-The same package carries the Node standard the apps share. Every piece is a subpath export, and the dev tools it drives (Playwright, vitest, oxlint) are the app's own dependencies.
+The Node standard the apps share. Every piece is a subpath export, and the dev tools it drives (Playwright, vitest, oxlint) are the app's own dependencies.
 
 | Export or command                                                   | What it gives an app                                                                    |
 | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
@@ -114,12 +142,6 @@ The same package carries the Node standard the apps share. Every piece is a subp
 | `npx ledger-kit new <name>`                                         | Scaffolds an app that passes `npm run all`                                              |
 
 The reusable workflows are `.github/workflows/app-ci.yml`, `app-deploy.yml`, and `app-dependency-report.yml`. `kit/callers/` holds the caller each app copies, pinned to `@v2`. A caller job named `ci` makes the required checks `ci / test` and `ci / e2e`.
-
-## What stays in the app
-
-These came from adp-worksheet and are specific to its screens, so they are not here: `.cohort-table`, `.bar--*`, `.chart*`, `.deferral-cell`, `.preset-menu`, `.check-row`, `.margin-note*`, `.tabs`, `.booklet`, `.toc`, `.worksheet`, `.field-grid*`, `.ledger-ratio`, `.ledger-status`, `.share`, `.inline-check`, `.cell-label`, `.derived`, and the `.fail-zone` forced-colors rule. Each is tied to one app's domain (a cohort table, a limit curve, a docs booklet) or to a layout that app owns.
-
-Chart colors are app-specific as well. Check any new chart color against both paper tones.
 
 ## Development
 

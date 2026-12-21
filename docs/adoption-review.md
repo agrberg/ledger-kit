@@ -1,6 +1,6 @@
 # Adoption review checklist
 
-Run this when an app adopts the theme. Each app copies the list, ticks it, and notes what it found.
+Run this when an app adopts the kit's theme. Each app copies the list, ticks it, and notes what it found.
 
 Start the app with `npm run dev`, and for the production checks run `npm run build && npm run preview`.
 
@@ -37,5 +37,5 @@ Open the dev server and look.
 ## Package notes
 
 - A linked package needs React deduped. The plugin does it, so the app config needs nothing extra.
-- Tailwind does not scan a linked package for utility classes. The package declares `@source "../src"` in `css/theme.css`, so the utilities its components use are generated.
+- Tailwind does not scan a linked package for utility classes. The package declares `@source "../src"` in `css/theme.css`, so the utilities its components use are generated. A package that holds class names outside `src` needs its own `@source` line in the app's CSS. tax-visualizer names one file of ledger-tax, `@source '../node_modules/ledger-tax/src/tax/format.ts';`, because Tailwind skips `node_modules`.
 - Tailwind's preflight zeroes every margin. Any component class that depends on a UA margin, such as `.dialog`, sets it explicitly.
