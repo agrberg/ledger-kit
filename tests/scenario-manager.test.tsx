@@ -77,6 +77,7 @@ describe('renaming', () => {
     await userEvent.clear(field);
     await userEvent.type(field, 'other');
     expect(screen.getByText(/already exists/)).toBeInTheDocument();
+    expect(field).not.toHaveAttribute('aria-invalid');
   });
 });
 

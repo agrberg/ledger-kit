@@ -171,9 +171,12 @@ export function ScenarioManager<T extends object>({
             {dialog.kind === 'rename' && (
               <Field
                 label="New name"
-                error={
-                  renameCollision &&
-                  `A scenario named “${renameNormalized}” already exists. Renaming will overwrite it.`
+                hint={
+                  renameCollision && (
+                    <span className="scenarios__warning">
+                      A scenario named “{renameNormalized}” already exists. Renaming will overwrite it.
+                    </span>
+                  )
                 }
               >
                 {(control) => (

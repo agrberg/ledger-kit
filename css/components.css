@@ -584,6 +584,12 @@
     margin: 0;
   }
 
+  /* A hint, not an error: an overwrite is allowed, so the input is not marked invalid. */
+  .scenarios__warning {
+    color: var(--fail);
+    font-weight: 600;
+  }
+
   .button--danger {
     border-color: var(--fail);
     color: var(--fail);
