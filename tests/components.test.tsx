@@ -121,44 +121,58 @@ function HelpField() {
   );
 }
 
-test('Field help opens on hover or a label click, and not when the control is focused', async () => {
+test('Field help is a button after the label that toggles a popover, and nothing else opens it', async () => {
   const user = userEvent.setup();
   render(<HelpField />);
   const help = screen.getByText('Taxed on interest only.');
   const label = screen.getByText('Local tax rate (%)');
+  const button = screen.getByRole('button', { name: 'About Local tax rate (%)' });
   expect(help).not.toBeVisible();
+  expect(button).toHaveAttribute('aria-expanded', 'false');
   expect(screen.getByLabelText('Local tax rate (%)')).toHaveAccessibleDescription('Taxed on interest only.');
 
   await user.tab();
-  expect(screen.getByLabelText('Local tax rate (%)')).toHaveFocus();
+  expect(button, 'the button is the next tab stop after nothing else').toHaveFocus();
   expect(help, 'focus alone does not open it').not.toBeVisible();
+  await user.tab();
+  expect(screen.getByLabelText('Local tax rate (%)')).toHaveFocus();
+  expect(help, 'focusing the control does not open it').not.toBeVisible();
 
   await user.hover(label);
-  expect(help).toBeVisible();
-  await user.unhover(label);
-  expect(help).not.toBeVisible();
+  await user.hover(button);
+  expect(help, 'hover does not open it').not.toBeVisible();
+  await user.unhover(button);
 
   await user.click(label);
-  expect(help).toBeVisible();
-  await user.unhover(label);
-  expect(help, 'a click keeps it open after the pointer leaves').toBeVisible();
+  expect(help, 'a label click focuses the control and leaves help closed').not.toBeVisible();
 
+  await user.click(button);
+  expect(help).toBeVisible();
+  expect(button).toHaveAttribute('aria-expanded', 'true');
+  await user.unhover(button);
+  expect(help, 'it stays open after the pointer leaves').toBeVisible();
+  await user.click(button);
+  expect(help, 'a second click closes it').not.toBeVisible();
+
+  button.focus();
+  await user.keyboard('{Enter}');
+  expect(help, 'Enter opens it').toBeVisible();
+  await user.keyboard('{Escape}');
+  expect(help, 'Escape closes it').not.toBeVisible();
+
+  await user.click(button);
   await user.click(screen.getByLabelText('Local tax rate (%)'));
   expect(help, 'clicking into the control closes it').not.toBeVisible();
 
-  await user.click(label);
-  await user.keyboard('{Escape}');
-  expect(help).not.toBeVisible();
-
-  await user.click(label);
+  await user.click(button);
   await user.click(screen.getByRole('button', { name: 'Elsewhere' }));
-  expect(help).not.toBeVisible();
+  expect(help, 'clicking elsewhere closes it').not.toBeVisible();
 });
 
-test('Field without help has no popover and a plain label', () => {
+test('Field without help has no help button and no popover', () => {
   render(<Field label="Name">{(control) => <input {...control} />}</Field>);
   expect(screen.queryByRole('tooltip', { hidden: true })).toBeNull();
-  expect(screen.getByText('Name').closest('label')).not.toHaveClass('field__label--help');
+  expect(screen.queryByRole('button')).toBeNull();
 });
 
 test('CopyButton reads Copied in place of its label and keeps the label as a hidden sizer', () => {

@@ -9,7 +9,7 @@ interface ControlProps {
 interface FieldProps {
   label: ReactNode;
   hint?: ReactNode;
-  /** Longer explanation, shown in a popover when the label is hovered or clicked. Focusing the control does not open it. */
+  /** Longer explanation. An info button after the label opens it in a popover on click, Enter, or Space. Hovering or focusing the control does not open it. */
   help?: ReactNode;
   error?: ReactNode;
   /** Renders the control. Spread the props it receives onto the input or select. */
@@ -22,9 +22,7 @@ export function Field({ label, hint, help, error, children }: FieldProps) {
   const hintId = `${controlId}-hint`;
   const helpId = `${controlId}-help`;
   const errorId = `${controlId}-error`;
-  const [hovered, setHovered] = useState(false);
-  const [pinned, setPinned] = useState(false);
-  const open = hovered || pinned;
+  const [open, setOpen] = useState(false);
   const labelWrap = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -32,10 +30,7 @@ export function Field({ label, hint, help, error, children }: FieldProps) {
     const close = (event: Event) => {
       const outside =
         event instanceof KeyboardEvent ? event.key === 'Escape' : !labelWrap.current?.contains(event.target as Node);
-      if (outside) {
-        setHovered(false);
-        setPinned(false);
-      }
+      if (outside) setOpen(false);
     };
     document.addEventListener('keydown', close);
     document.addEventListener('pointerdown', close);
@@ -50,16 +45,18 @@ export function Field({ label, hint, help, error, children }: FieldProps) {
     <div className="field">
       {help ? (
         <div className="field__label-wrap" ref={labelWrap}>
-          <label
-            className="field__label field__label--help"
-            htmlFor={controlId}
-            onMouseEnter={() => setHovered(true)}
-            onMouseLeave={() => setHovered(false)}
-            onClick={() => setPinned(true)}
-          >
+          <label className="field__label" htmlFor={controlId}>
             {label}
           </label>
-          <p className="popover field__help" id={helpId} role="tooltip" hidden={!open}>
+          <button
+            type="button"
+            className="help-button"
+            aria-label={typeof label === 'string' ? `About ${label}` : 'About this field'}
+            aria-expanded={open}
+            aria-controls={helpId}
+            onClick={() => setOpen((current) => !current)}
+          />
+          <p className="popover field__help" id={helpId} hidden={!open}>
             {help}
           </p>
         </div>
