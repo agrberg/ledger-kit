@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 
 const css = readFileSync(new URL('../css/components.css', import.meta.url), 'utf8');
+const baseCss = readFileSync(new URL('../css/base.css', import.meta.url), 'utf8');
 
 test('a select and an input in a field share one rule that sets their height', () => {
   const rule = css.split('}').find((block) => block.includes('.field select {'));
@@ -27,20 +28,28 @@ test('a hovered button is tinted but a pressed one keeps its pressed look', () =
   expect(pressed, 'the pressed rule must come after hover so it wins').toBeGreaterThan(hover);
 });
 
-test('a help button is a pointer-cursor icon at least 24px square, and the theme never uses the help cursor', () => {
+test('a help button is an icon at least 24px square, and the theme never uses the help cursor', () => {
   const rule = css.split('}').find((block) => block.includes('.help-button {'));
   expect(rule, 'no .help-button rule').toBeDefined();
-  expect(rule).toMatch(/cursor:\s*pointer;/);
   expect(rule).toMatch(/width:\s*1\.5rem;/);
   expect(rule).toMatch(/height:\s*1\.5rem;/);
   expect(css).not.toMatch(/cursor:\s*help/);
 });
 
-test('buttons and help terms show the pointer cursor, since they act when clicked', () => {
-  for (const selector of ['.button {', '.help-term {']) {
+test('an enabled button gets the pointer from one base rule, which the button classes do not repeat', () => {
+  const base = baseCss.split('}').find((block) => block.includes('button:not(:disabled)'));
+  expect(base, 'no base rule for enabled buttons').toMatch(/cursor:\s*pointer;/);
+  for (const selector of ['.button {', '.help-term {', '.help-button {']) {
     const rule = css.split('}').find((block) => block.includes(selector));
-    expect(rule, selector).toMatch(/cursor:\s*pointer;/);
+    expect(rule, selector).toBeDefined();
+    expect(rule, `${selector} repeats the base cursor`).not.toMatch(/cursor:/);
   }
+});
+
+test("a help icon shares the help button's drawing, so the two cannot drift apart", () => {
+  const rule = css.split('}').find((block) => block.includes('.help-icon') && block.includes('mask:'));
+  expect(rule, 'no rule draws .help-icon').toContain('.help-button::before');
+  expect(rule).toMatch(/background:\s*currentcolor;/);
 });
 
 test('a quiet button has no tint or pressed look, only an underline on hover', () => {
