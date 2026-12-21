@@ -131,8 +131,15 @@ describe('keyboard and affixes', () => {
     expect(onValue).toHaveBeenLastCalledWith(7);
   });
 
-  it('shows no affix when none is given', () => {
-    const { view } = setup();
-    expect(view.container.querySelector('.number-input__affix')).toBeNull();
+  it('renders a bare input, with no wrapper, when there is no affix', () => {
+    const { view, input } = setup();
+    expect(view.container.querySelector('.number-input')).toBeNull();
+    expect(input.parentElement).toBe(view.container);
+  });
+
+  it('wraps the input only when there is an affix', () => {
+    const { view, input } = setup({ prefix: '$' });
+    expect(input.parentElement).toHaveClass('number-input');
+    expect(view.container.querySelectorAll('.number-input__affix')).toHaveLength(1);
   });
 });
