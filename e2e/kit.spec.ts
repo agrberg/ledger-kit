@@ -8,7 +8,7 @@ test('the built fixture carries the policy and makes no outside request', async 
 test('a field with a help button is as tall as one without', async ({ page }) => {
   await page.goto('');
   const heights = await page
-    .locator('.field')
+    .locator('.field:has(#plain, #helped)')
     .evaluateAll((fields) => fields.map((field) => field.getBoundingClientRect().height));
   expect(heights).toHaveLength(2);
   expect(heights[1]).toBe(heights[0]);
@@ -24,6 +24,36 @@ test('an enabled button and a help button show the pointer, a disabled button do
   expect(await cursor('#off')).toBe('not-allowed');
   const box = await page.locator('#icon').boundingBox();
   expect([box?.width, box?.height]).toEqual([16, 16]);
+});
+
+test('a checkbox field presses in like a button when checked, without moving anything', async ({ page }) => {
+  await page.goto('');
+  const field = page.locator('#owner-field');
+  const label = field.locator('.field__label');
+  const look = () =>
+    label.evaluate((el) => {
+      const s = getComputedStyle(el);
+      return [s.boxShadow, s.borderTopColor, getComputedStyle(document.querySelector('#owner')!).cursor];
+    });
+  const before = [await field.boundingBox(), await look()];
+  await page.locator('#owner').check();
+  const after = [await field.boundingBox(), await look()];
+  expect(after[0], 'checking moves or resizes nothing').toEqual(before[0]);
+  expect((after[1] as string[])[0], 'checked looks pressed in').not.toBe((before[1] as string[])[0]);
+  expect((before[1] as string[])[0]).toBe('none');
+  expect((before[1] as string[])[2]).toBe('pointer');
+  await page.locator('#owner').uncheck();
+  expect(await look()).toEqual(before[1]);
+});
+
+test('a number box and a toggle share one row, and clicking the toggle text checks its box', async ({ page }) => {
+  await page.goto('');
+  const input = (await page.locator('#prior').boundingBox())!;
+  const toggle = (await page.locator('#hired').locator('xpath=..').boundingBox())!;
+  expect(toggle.y + toggle.height / 2).toBeCloseTo(input.y + input.height / 2, 0);
+  expect(input.x + input.width).toBeLessThan(toggle.x);
+  await page.getByText('New hire?').click();
+  await expect(page.locator('#hired')).toBeChecked();
 });
 
 test('the check fails when the page lacks the policy', async ({ page }) => {

@@ -39,7 +39,7 @@ test('a help button is an icon at least 24px square, and the theme never uses th
 test('an enabled button gets the pointer from one base rule, which the button classes do not repeat', () => {
   const base = baseCss.split('}').find((block) => block.includes('button:not(:disabled)'));
   expect(base, 'no base rule for enabled buttons').toMatch(/cursor:\s*pointer;/);
-  for (const selector of ['.button {', '.help-term {', '.help-button {']) {
+  for (const selector of ['.button,', '.help-term {', '.help-button {']) {
     const rule = css.split('}').find((block) => block.includes(selector));
     expect(rule, selector).toBeDefined();
     expect(rule, `${selector} repeats the base cursor`).not.toMatch(/cursor:/);
@@ -85,4 +85,13 @@ test('a table total row in a tfoot has a heavy rule above it and none below', ()
   expect(rule).toContain('border-top: 2px solid var(--ink)');
   expect(rule).toContain('border-bottom: none');
   expect(rule).toMatch(/font-weight:\s*700/);
+});
+
+test('a checkbox field shares the button and pressed rules, so the two cannot look different', () => {
+  const label = ".field:has(> input[type='checkbox']) > .field__label";
+  const rule = (needle: string) => css.split('}').find((block) => block.includes(needle));
+  expect(rule('.button,\n  ' + label), 'the .button rule').toContain(label);
+  expect(rule('.toggle:has(input:checked)'), 'the pressed rule').toContain(
+    ".field:has(> input[type='checkbox']:checked) > .field__label",
+  );
 });
