@@ -7,12 +7,12 @@ const PORT = 4173;
  * The config every app uses: Chromium only, against a production build served by vite preview under the app's
  * GitHub Pages path.
  *
- * @param {{ base: string }} options `base` is the Pages path segment, for example `adp-worksheet`.
+ * @param {{ base: string, testDir?: string }} options `base` is the Pages path segment, for example `adp-worksheet`.
  */
-export function playwrightConfig({ base }) {
+export function playwrightConfig({ base, testDir = 'e2e' }) {
   const baseURL = `http://localhost:${PORT}/${base}/`;
   return defineConfig({
-    testDir: 'e2e',
+    testDir,
     forbidOnly: Boolean(process.env.CI),
     use: { baseURL },
     projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],

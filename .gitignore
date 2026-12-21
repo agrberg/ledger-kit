@@ -7,3 +7,4 @@ coverage
 dist-fixture
 test-results
 playwright-report
+visual/*-snapshots

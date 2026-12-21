@@ -42,6 +42,10 @@
     "./kit/new": {
       "types": "./kit/new.d.ts",
       "default": "./kit/new.js"
+    },
+    "./kit/visual": {
+      "types": "./kit/visual.d.ts",
+      "default": "./kit/visual.js"
     }
   },
   "scripts": {
@@ -55,7 +59,9 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "visual": "playwright test -c playwright.visual.config.ts",
+    "visual:update": "playwright test -c playwright.visual.config.ts --update-snapshots"
   },
   "peerDependencies": {
     "react": "^19.3.1",
