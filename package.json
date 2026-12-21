@@ -1,6 +1,6 @@
 {
   "name": "ledger-kit",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "private": true,
   "description": "Shared toolkit for the ledger financial apps: the paper-and-ink theme, Node tooling, reusable workflows, and an app scaffold.",
   "type": "module",

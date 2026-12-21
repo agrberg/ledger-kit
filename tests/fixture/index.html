@@ -8,6 +8,24 @@
     <main>
       <h1>Fixture</h1>
       <button id="go" type="button">Go</button>
+      <div class="field">
+        <label class="field__label" for="plain">Plain</label>
+        <input id="plain" value="1" />
+      </div>
+      <div class="field">
+        <div class="field__label-wrap">
+          <label class="field__label" for="helped">Helped</label>
+          <button
+            type="button"
+            class="help-button"
+            aria-label="About Helped"
+            aria-expanded="false"
+            aria-controls="helped-help"
+          ></button>
+          <p class="popover field__help" id="helped-help" hidden>Explains it.</p>
+        </div>
+        <input id="helped" value="1" />
+      </div>
     </main>
     <script type="module" src="./main.js"></script>
   </body>
