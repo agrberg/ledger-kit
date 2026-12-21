@@ -51,33 +51,38 @@ export function NumberInput({
   }
 
   const inputMode = allowNegative ? 'text' : decimals > 0 ? 'decimal' : 'numeric';
-  const classes = ['field__input', className].filter(Boolean).join(' ');
   // Inline, so it outranks the Field's own input padding. The affix is as wide as its characters, plus room either side.
   const padding = {
     ...(prefix && { paddingLeft: `calc(${prefix.length}ch + 0.9rem)` }),
     ...(suffix && { paddingRight: `calc(${suffix.length}ch + 0.9rem)` }),
   };
 
+  const input = (
+    <input
+      {...rest}
+      className={className}
+      style={{ ...padding, ...style }}
+      type="text"
+      inputMode={inputMode}
+      value={text}
+      onChange={(event) => {
+        const cleaned = sanitizeNumberText(event.target.value, { decimals, allowNegative });
+        setText(cleaned);
+        onValue(parseNumberText(cleaned, allowBlank));
+      }}
+      onBlur={(event) => {
+        setText(show(value));
+        onBlur?.(event);
+      }}
+    />
+  );
+  // Without an affix the input stands alone, so a table cell or flex row lays it out as it would any input.
+  if (!prefix && !suffix) return input;
+
   return (
     <span className="number-input">
       {prefix && <span className="number-input__affix number-input__affix--prefix">{prefix}</span>}
-      <input
-        {...rest}
-        className={classes}
-        style={{ ...padding, ...style }}
-        type="text"
-        inputMode={inputMode}
-        value={text}
-        onChange={(event) => {
-          const cleaned = sanitizeNumberText(event.target.value, { decimals, allowNegative });
-          setText(cleaned);
-          onValue(parseNumberText(cleaned, allowBlank));
-        }}
-        onBlur={(event) => {
-          setText(show(value));
-          onBlur?.(event);
-        }}
-      />
+      {input}
       {suffix && <span className="number-input__affix number-input__affix--suffix">{suffix}</span>}
     </span>
   );
