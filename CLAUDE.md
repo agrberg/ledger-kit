@@ -4,7 +4,7 @@ Guidance for Claude Code when working in this repository.
 
 ## What this is
 
-A public theme package (`agrberg/ledger-theme`): design tokens, plain CSS, and a few React components. Apps install it from a git tag and compile the source themselves. There is no build step.
+A public theme package (`agrberg/ledger-kit`): design tokens, plain CSS, and a few React components. Apps install it from a git tag and compile the source themselves. There is no build step.
 
 ## Repository is public
 

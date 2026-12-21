@@ -1,19 +1,19 @@
-# ledger-theme
+# ledger-kit
 
-A paper-and-ink theme that looks like an IRS form: ink part headers, ruled lines, mono figures, a double-ruled site header, and a stamp for results. It ships design tokens, plain CSS classes, and a few React components that emit those classes. It has light and dark themes.
+A paper-and-ink theme that looks like an IRS form: ink part headers, ruled lines, mono figures, a double-ruled site header, and a stamp for results. It ships design tokens, plain CSS classes, and a few React components that emit those classes. It has light and dark themes. The package also carries the shared Node tooling for the apps (see Tooling below).
 
 Apps use Tailwind v4 and Vite. The package ships source with no build step, so the app's tooling compiles it.
 
 ## Setup
 
 ```sh
-npm install "git+https://github.com/agrberg/ledger-theme.git#v1.0.0"
+npm install "git+https://github.com/agrberg/ledger-kit.git#v2.0.0"
 ```
 
 `vite.config.ts`:
 
 ```ts
-import { ledgerTheme } from 'ledger-theme/vite';
+import { ledgerTheme } from 'ledger-kit/vite';
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), ledgerTheme()],
@@ -24,7 +24,7 @@ export default defineConfig({
 
 ```css
 @import 'tailwindcss';
-@import 'ledger-theme/theme.css';
+@import 'ledger-kit/theme.css';
 ```
 
 The plugin adds a blocking `<script src>` for `theme-init.js` to `<head>`, so a saved theme applies before the first paint. The page needs no inline script and no copy of the file in `public/`. In a build it writes `theme-init.js` at the root of `dist/`, unhashed.
@@ -33,7 +33,7 @@ The plugin also dedupes `react` and `react-dom`. A linked copy of this package h
 
 ## Tokens
 
-`ledger-theme/tokens.css` holds the palette and can be imported alone.
+`ledger-kit/tokens.css` holds the palette and can be imported alone.
 
 | Token                        | Use                                                      |
 | ---------------------------- | -------------------------------------------------------- |
@@ -53,7 +53,7 @@ The plugin also dedupes `react` and `react-dom`. A linked copy of this package h
 
 `<html data-theme="light|dark">` selects a theme. With no attribute, the page follows `prefers-color-scheme`. `dark:` utilities follow the same switch: `@custom-variant dark` matches `[data-theme='dark']`.
 
-`THEME_KEY` (`ledger-theme:theme:v1`) names the `localStorage` entry. All apps on one origin share it, so a choice made in one app applies in the others.
+`THEME_KEY` (`ledger-theme:theme:v1`) names the `localStorage` entry. The key keeps its original name so a choice saved before the package was renamed still applies. All apps on one origin share it, so a choice made in one app applies in the others.
 
 ## Classes
 
@@ -74,7 +74,7 @@ Inputs and selects inside a `.field` take the form styling from the cell. A chec
 ## React components
 
 ```tsx
-import { CopyButton, Field, FieldGroup, LineRow, PartHeader, ResultStamp, SiteHeader, ThemeToggle } from 'ledger-theme';
+import { CopyButton, Field, FieldGroup, LineRow, PartHeader, ResultStamp, SiteHeader, ThemeToggle } from 'ledger-kit';
 ```
 
 | Component    | Props                                                                                                                                                              |
@@ -93,7 +93,27 @@ import { CopyButton, Field, FieldGroup, LineRow, PartHeader, ResultStamp, SiteHe
 
 The components import nothing from an app. Content comes in through props.
 
-`ledger-theme` also exports `THEME_KEY`, `currentTheme`, `applyTheme`, `readStoredTheme`, `storeTheme`, and `ledger-theme/contrast` holds the WCAG helpers the contrast test uses.
+`ledger-kit` also exports `THEME_KEY`, `currentTheme`, `applyTheme`, `readStoredTheme`, `storeTheme`, and `ledger-kit/contrast` holds the WCAG helpers the contrast test uses.
+
+## Cascade layers
+
+The theme CSS sits in `@layer`s, and unlayered CSS beats any layer. An app rule written without a layer therefore overrides the theme whatever its specificity. Import an app stylesheet that should lose to the theme with `@import "./x.css" layer(components);`.
+
+## Tooling
+
+The same package carries the Node standard the apps share. Every piece is a subpath export, and the dev tools it drives (Playwright, vitest, oxlint) are the app's own dependencies.
+
+| Export or command                                                   | What it gives an app                                                                    |
+| ------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `ledger-kit/kit/csp`                                                | `contentSecurityPolicy()`, the build-only CSP meta plugin                               |
+| `ledger-kit/kit/vitest`                                             | `vitestProjects({ setupFile })`, the node and jsdom projects                            |
+| `ledger-kit/kit/prettier`, `kit/oxlintrc`, `kit/tsconfig.base.json` | Shared formatter, linter, and TypeScript settings to extend                             |
+| `ledger-kit/kit/playwright`                                         | `playwrightConfig()`, the no-outside-request and CSP check, the reduced-motion axe scan |
+| `ledger-kit/kit/visual`                                             | Before-and-after screenshot pages for `npm run visual`                                  |
+| `npx ledger-kit sync` / `check`                                     | Writes, or verifies, the exact-copy files and the managed block in `CLAUDE.md`          |
+| `npx ledger-kit new <name>`                                         | Scaffolds an app that passes `npm run all`                                              |
+
+The reusable workflows are `.github/workflows/app-ci.yml`, `app-deploy.yml`, and `app-dependency-report.yml`. `kit/callers/` holds the caller each app copies, pinned to `@v2`. A caller job named `ci` makes the required checks `ci / test` and `ci / e2e`.
 
 ## What stays in the app
 

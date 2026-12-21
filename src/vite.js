@@ -17,7 +17,7 @@ const devBase = (base) => (base.startsWith('/') ? base : '/');
 export function ledgerTheme() {
   let base = '/';
   return {
-    name: 'ledger-theme',
+    name: 'ledger-kit',
     config: () => ({ resolve: { dedupe: ['react', 'react-dom'] } }),
     configResolved(config) {
       base = config.base;
