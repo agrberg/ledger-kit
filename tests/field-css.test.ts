@@ -27,9 +27,20 @@ test('a hovered button is tinted but a pressed one keeps its pressed look', () =
   expect(pressed, 'the pressed rule must come after hover so it wins').toBeGreaterThan(hover);
 });
 
-test('a help label is a block so its underline does not change the field height', () => {
-  const rule = css.split('}').find((block) => block.includes('.field__label--help {'));
-  expect(rule).toMatch(/display:\s*block;/);
+test('a help button is a pointer-cursor icon at least 24px square, and the theme never uses the help cursor', () => {
+  const rule = css.split('}').find((block) => block.includes('.help-button {'));
+  expect(rule, 'no .help-button rule').toBeDefined();
+  expect(rule).toMatch(/cursor:\s*pointer;/);
+  expect(rule).toMatch(/width:\s*1\.5rem;/);
+  expect(rule).toMatch(/height:\s*1\.5rem;/);
+  expect(css).not.toMatch(/cursor:\s*help/);
+});
+
+test('buttons and help terms show the pointer cursor, since they act when clicked', () => {
+  for (const selector of ['.button {', '.help-term {']) {
+    const rule = css.split('}').find((block) => block.includes(selector));
+    expect(rule, selector).toMatch(/cursor:\s*pointer;/);
+  }
 });
 
 test('a quiet button has no tint or pressed look, only an underline on hover', () => {
