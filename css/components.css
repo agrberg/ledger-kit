@@ -479,6 +479,38 @@
     background: rgb(0 0 0 / 0.5);
   }
 
+  /* With a header or footer the dialog is a column: the regions stay put and only the body scrolls. */
+  .dialog--regions {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  /* [open] rather than plain flex, so a closed dialog keeps the user-agent display: none. */
+  .dialog--regions[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dialog__header,
+  .dialog__footer {
+    flex-shrink: 0;
+    padding: 1rem 1.25rem;
+  }
+
+  .dialog__header {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .dialog__footer {
+    border-top: 1px solid var(--rule);
+  }
+
+  .dialog__body {
+    min-height: 0;
+    overflow-y: auto;
+    padding: 1rem 1.25rem;
+  }
+
   .dialog__title {
     margin: 0 0 0.5rem;
     font-family: var(--font-display);

@@ -1,6 +1,8 @@
 export { CopyButton } from './components/CopyButton.tsx';
 export { Field, FieldGroup } from './components/Field.tsx';
 export { LineRow } from './components/LineRow.tsx';
+export { Modal } from './components/Modal.tsx';
+export { ModalContainerContext, useModalContainer } from './components/modal-context.ts';
 export { PartHeader } from './components/PartHeader.tsx';
 export { ResultStamp } from './components/ResultStamp.tsx';
 export { SiteHeader } from './components/SiteHeader.tsx';
