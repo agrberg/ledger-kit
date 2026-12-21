@@ -150,6 +150,8 @@ The pure helpers behind it (`saveScenario`, `removeScenario`, `renameScenario`, 
 
 `ledger-kit` also exports `THEME_KEY`, `currentTheme`, `applyTheme`, `readStoredTheme`, `storeTheme`, and `ledger-kit/contrast` holds the WCAG helpers the contrast test uses.
 
+For these wired together, see [docs/recipes.md](docs/recipes.md): saved scenarios beside a form, a number box over text state, and a confirmation dialog.
+
 ### What stays in the app
 
 These came from adp-worksheet and are specific to its screens, so they are not here: `.cohort-table`, `.bar--*`, `.chart*`, `.deferral-cell`, `.preset-menu`, `.check-row`, `.margin-note*`, `.tabs`, `.booklet`, `.toc`, `.worksheet`, `.field-grid*`, `.ledger-ratio`, `.ledger-status`, `.share`, `.inline-check`, `.cell-label`, `.derived`, and the `.fail-zone` forced-colors rule. Each is tied to one app's domain (a cohort table, a limit curve, a docs booklet) or to a layout that app owns.
