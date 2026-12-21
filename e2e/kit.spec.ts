@@ -14,6 +14,18 @@ test('a field with a help button is as tall as one without', async ({ page }) =>
   expect(heights[1]).toBe(heights[0]);
 });
 
+test('an enabled button and a help button show the pointer, a disabled button does not, and a help icon is 16px', async ({
+  page,
+}) => {
+  await page.goto('');
+  const cursor = (selector: string) => page.locator(selector).evaluate((element) => getComputedStyle(element).cursor);
+  expect(await cursor('#go')).toBe('pointer');
+  expect(await cursor('.help-button')).toBe('pointer');
+  expect(await cursor('#off')).toBe('not-allowed');
+  const box = await page.locator('#icon').boundingBox();
+  expect([box?.width, box?.height]).toEqual([16, 16]);
+});
+
 test('the check fails when the page lacks the policy', async ({ page }) => {
   await page.route('**/ledger-kit-fixture/', (route) =>
     route

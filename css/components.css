@@ -350,7 +350,6 @@
 
   .button {
     padding: 0.35rem 0.8rem;
-    cursor: pointer;
     border: 1px solid var(--border);
     background: var(--paper-raised);
     color: var(--ink);
@@ -427,7 +426,6 @@
 
   .help-term {
     min-height: 24px;
-    cursor: pointer;
     padding: 0;
     border: none;
     background: none;
@@ -438,7 +436,8 @@
     text-underline-offset: 0.2em;
   }
 
-  /* An info icon for a button that opens an explanation. The icon is a mask, so it takes the text color. */
+  /* An info icon. The icon is a mask, so it takes the text color. A .help-button is a button that shows it. A .help-icon
+     is the same icon on its own, for a trigger that is not itself a help button, such as a card that opens its explanation. */
   .help-button {
     display: inline-grid;
     flex: none;
@@ -451,10 +450,10 @@
     border: none;
     background: none;
     color: var(--ink-muted);
-    cursor: pointer;
   }
 
-  .help-button::before {
+  .help-button::before,
+  .help-icon {
     content: '';
     width: 1rem;
     height: 1rem;
@@ -463,13 +462,19 @@
       center / contain no-repeat;
   }
 
+  .help-icon {
+    display: inline-block;
+    vertical-align: -0.2em;
+  }
+
   .help-button:hover,
   .help-button[aria-expanded='true'] {
     color: var(--ink);
   }
 
   @media (forced-colors: active) {
-    .help-button::before {
+    .help-button::before,
+    .help-icon {
       forced-color-adjust: none;
       background: ButtonText;
     }
