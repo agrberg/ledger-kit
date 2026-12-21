@@ -22,7 +22,7 @@ export const COPIED_FILES = [
 const read = (path) => (existsSync(path) ? readFileSync(path, 'utf8') : null);
 
 const managedBlock = () =>
-  `${START_MARKER}\n${readFileSync(join(KIT, 'claude-block.md'), 'utf8').trimEnd()}\n${END_MARKER}\n`;
+  `${START_MARKER}\n\n${readFileSync(join(KIT, 'claude-block.md'), 'utf8').trimEnd()}\n\n${END_MARKER}\n`;
 
 /** The text CLAUDE.md should have: the block replaced in place, or added at the end when the markers are missing. */
 function withBlock(current) {

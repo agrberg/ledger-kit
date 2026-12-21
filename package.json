@@ -38,6 +38,10 @@
     "./kit/sync": {
       "types": "./kit/sync.d.ts",
       "default": "./kit/sync.js"
+    },
+    "./kit/new": {
+      "types": "./kit/new.d.ts",
+      "default": "./kit/new.js"
     }
   },
   "scripts": {
