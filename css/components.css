@@ -109,8 +109,8 @@
   /* A checkbox field is a toggle button: its label is the button, pressed in while checked. The real checkbox stays,
    transparent over the label, so it keeps focus, the keyboard, and its place in the accessibility tree. */
   .field:has(> input[type='checkbox']) {
-    grid-template-columns: max-content;
-    justify-content: start;
+    /* The hint spans both columns, so only the flexible one grows to fit it and the button stays as wide as its label. */
+    grid-template-columns: max-content minmax(0, 1fr);
   }
 
   .field:has(> input[type='checkbox']) > input[type='checkbox'],

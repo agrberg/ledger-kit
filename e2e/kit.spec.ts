@@ -46,6 +46,16 @@ test('a checkbox field presses in like a button when checked, without moving any
   expect(await look()).toEqual(before[1]);
 });
 
+test('a checkbox field with a long hint does not make the page wider than a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('');
+  const [scrollWidth, clientWidth] = await page.evaluate(() => [
+    document.documentElement.scrollWidth,
+    document.documentElement.clientWidth,
+  ]);
+  expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
+});
+
 test('a number box and a toggle share one row, and clicking the toggle text checks its box', async ({ page }) => {
   await page.goto('');
   const input = (await page.locator('#prior').boundingBox())!;
