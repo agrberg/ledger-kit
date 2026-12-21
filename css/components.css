@@ -445,6 +445,8 @@
     place-items: center;
     width: 1.5rem;
     height: 1.5rem;
+    /* The 24px target overflows the label row instead of making it taller than a plain label. */
+    margin-block: -0.25rem;
     padding: 0;
     border: none;
     background: none;

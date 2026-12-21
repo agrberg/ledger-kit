@@ -5,6 +5,15 @@ test('the built fixture carries the policy and makes no outside request', async 
   await expectStrictCspAndNoOutsideRequest(page);
 });
 
+test('a field with a help button is as tall as one without', async ({ page }) => {
+  await page.goto('');
+  const heights = await page
+    .locator('.field')
+    .evaluateAll((fields) => fields.map((field) => field.getBoundingClientRect().height));
+  expect(heights).toHaveLength(2);
+  expect(heights[1]).toBe(heights[0]);
+});
+
 test('the check fails when the page lacks the policy', async ({ page }) => {
   await page.route('**/ledger-kit-fixture/', (route) =>
     route
