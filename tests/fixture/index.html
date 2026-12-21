@@ -9,6 +9,18 @@
       <h1>Fixture</h1>
       <button id="go" type="button" class="button">Go</button>
       <button id="off" type="button" class="button" disabled>Off</button>
+      <div class="field" id="owner-field">
+        <label class="field__label" for="owner">Owner</label>
+        <input id="owner" type="checkbox" />
+        <p class="field__hint">An owner is highly paid at any pay.</p>
+      </div>
+      <div class="field">
+        <label class="field__label" for="prior">Last year's pay</label>
+        <div class="field__row" id="row">
+          <input id="prior" placeholder="Same as this year" />
+          <label class="button toggle"><input id="hired" type="checkbox" />New hire?</label>
+        </div>
+      </div>
       <p>Card <span id="icon" class="help-icon" aria-hidden="true"></span></p>
       <div class="field">
         <label class="field__label" for="plain">Plain</label>
