@@ -286,6 +286,14 @@
     font-family: var(--font-chrome);
   }
 
+  /* A total row sits in a tfoot: a heavy rule above it replaces the hairline below. */
+  .ledger-table tfoot th,
+  .ledger-table tfoot td {
+    border-top: 2px solid var(--ink);
+    border-bottom: none;
+    font-weight: 700;
+  }
+
   .ledger-table tr[aria-current='true'] {
     background: var(--marker-fill);
   }
