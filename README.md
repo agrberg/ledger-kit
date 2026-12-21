@@ -113,11 +113,25 @@ import { CopyButton, Field, FieldGroup, LineRow, PartHeader, ResultStamp, SiteHe
 | `FieldGroup` | `hint?`, `children: (hintId) => ReactNode` |
 | `LineRow` | `number`, `label`, `value` |
 | `Modal` | `open`, `onClose`, `labelledBy?`, `className?`, `header?`, `footer?`, `children`. A native `<dialog>` opened with `showModal()`: Esc closes it, a backdrop click does not, and page scroll is locked while it is open. A `header` or `footer` pins that region and scrolls only the body. `useModalContainer()` returns the dialog element, so a child can portal a dropdown into it instead of the inert `document.body`. |
+| `ScenarioManager` | `current`, `store`, `selectedName`, `onSelectedNameChange`, `onLoad`, `noun?`. Saved scenarios of any object type: a name field, a list with Update, Rename and Delete, and the confirmations in a `Modal`. `noun` is what the confirmations call the values (default "form"). |
+| `SavedScenarios` | The list on its own, for an app that handles the actions itself: `scenarios`, `selectedName`, `onSave`, `onLoad`, `onDelete`, `onRename`, `onUpdate`. |
 | `ResultStamp` | `tone: 'pass' \| 'fail' \| 'note'`, `word`, `icon?`, `margin?` |
 | `SiteHeader` | `heading`, `subtitle?`, `children?` rendered as the nav |
 | `ThemeToggle` | none |
 
 The components import nothing from an app. Content comes in through props.
+
+`ScenarioManager` persists through a store you create once at module level:
+
+```tsx
+const scenarioStore = localScenarioStore<FormState>({
+  key: 'my-app:saved:v1', // include the app name: apps on one origin share localStorage
+  encode: encodeForm, // optional: what to store for one scenario
+  decode: (stored) => (typeof stored === 'string' ? decodeForm(stored) : null), // null drops the entry
+});
+```
+
+The pure helpers behind it (`saveScenario`, `removeScenario`, `renameScenario`, `hasScenario`, `scenarioNames`, `normalizeName`) are exported too.
 
 `ledger-kit` also exports `THEME_KEY`, `currentTheme`, `applyTheme`, `readStoredTheme`, `storeTheme`, and `ledger-kit/contrast` holds the WCAG helpers the contrast test uses.
 
