@@ -113,7 +113,7 @@ The same package carries the Node standard the apps share. Every piece is a subp
 | `npx ledger-kit sync` / `check`                                     | Writes, or verifies, the exact-copy files and the managed block in `CLAUDE.md`          |
 | `npx ledger-kit new <name>`                                         | Scaffolds an app that passes `npm run all`                                              |
 
-The reusable workflows are `.github/workflows/app-ci.yml`, `app-deploy.yml`, and `app-dependency-report.yml`. `kit/callers/` holds the caller each app copies, pinned to `@v2`. A caller job named `ci` makes the required checks `ci / test` and `ci / e2e`.
+The reusable workflows are `.github/workflows/app-ci.yml`, `app-deploy.yml`, and `app-dependency-report.yml`. `kit/callers/` holds the caller each app copies, pinned to `@v2`. A caller job named `ci` makes the required checks `ci / test` and `ci / e2e`. Each caller passes `secrets: inherit`. An app that depends on the private `ledger-tax` repository stores a read-only token as the Actions secret `LEDGER_TAX_TOKEN`, and the workflows use it to let `npm ci` fetch that one repository. Apps without the secret run as before.
 
 ## What stays in the app
 

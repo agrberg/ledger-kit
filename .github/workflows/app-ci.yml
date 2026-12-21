@@ -2,6 +2,9 @@ name: App CI
 
 on:
   workflow_call:
+    secrets:
+      LEDGER_TAX_TOKEN:
+        required: false
 
 permissions:
   contents: read
@@ -15,6 +18,14 @@ jobs:
         with:
           node-version-file: .tool-versions
           cache: npm
+      # Apps that depend on the private ledger-tax repository pass its read-only token; other apps pass nothing.
+      - name: Let npm fetch ledger-tax
+        env:
+          LEDGER_TAX_TOKEN: ${{ secrets.LEDGER_TAX_TOKEN }}
+        run: |
+          if [ -n "$LEDGER_TAX_TOKEN" ]; then
+            git config --global url."https://x-access-token:${LEDGER_TAX_TOKEN}@github.com/agrberg/ledger-tax".insteadOf "https://github.com/agrberg/ledger-tax"
+          fi
       - run: npm ci
       # check runs format:check, lint, build, and test, the same gates the deploy workflow uses.
       - run: npm run check
@@ -27,6 +38,14 @@ jobs:
         with:
           node-version-file: .tool-versions
           cache: npm
+      # Apps that depend on the private ledger-tax repository pass its read-only token; other apps pass nothing.
+      - name: Let npm fetch ledger-tax
+        env:
+          LEDGER_TAX_TOKEN: ${{ secrets.LEDGER_TAX_TOKEN }}
+        run: |
+          if [ -n "$LEDGER_TAX_TOKEN" ]; then
+            git config --global url."https://x-access-token:${LEDGER_TAX_TOKEN}@github.com/agrberg/ledger-tax".insteadOf "https://github.com/agrberg/ledger-tax"
+          fi
       - run: npm ci
       - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run e2e
@@ -40,6 +59,14 @@ jobs:
         with:
           node-version-file: .tool-versions
           cache: npm
+      # Apps that depend on the private ledger-tax repository pass its read-only token; other apps pass nothing.
+      - name: Let npm fetch ledger-tax
+        env:
+          LEDGER_TAX_TOKEN: ${{ secrets.LEDGER_TAX_TOKEN }}
+        run: |
+          if [ -n "$LEDGER_TAX_TOKEN" ]; then
+            git config --global url."https://x-access-token:${LEDGER_TAX_TOKEN}@github.com/agrberg/ledger-tax".insteadOf "https://github.com/agrberg/ledger-tax"
+          fi
       - run: npm ci
       - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run e2e:a11y

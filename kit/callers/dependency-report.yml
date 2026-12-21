@@ -16,3 +16,4 @@ concurrency:
 jobs:
   report:
     uses: agrberg/ledger-kit/.github/workflows/app-dependency-report.yml@v2
+    secrets: inherit

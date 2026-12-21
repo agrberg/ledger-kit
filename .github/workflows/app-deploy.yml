@@ -2,6 +2,9 @@ name: App deploy
 
 on:
   workflow_call:
+    secrets:
+      LEDGER_TAX_TOKEN:
+        required: false
 
 permissions:
   contents: read
@@ -15,6 +18,14 @@ jobs:
         with:
           node-version-file: .tool-versions
           cache: npm
+      # Apps that depend on the private ledger-tax repository pass its read-only token; other apps pass nothing.
+      - name: Let npm fetch ledger-tax
+        env:
+          LEDGER_TAX_TOKEN: ${{ secrets.LEDGER_TAX_TOKEN }}
+        run: |
+          if [ -n "$LEDGER_TAX_TOKEN" ]; then
+            git config --global url."https://x-access-token:${LEDGER_TAX_TOKEN}@github.com/agrberg/ledger-tax".insteadOf "https://github.com/agrberg/ledger-tax"
+          fi
       - run: npm ci
       # CI runs only on pull requests, so a direct push to main would skip these gates without this step.
       - run: npm run check

@@ -20,6 +20,7 @@ concurrency:
 jobs:
   deploy:
     uses: agrberg/ledger-kit/.github/workflows/app-deploy.yml@v2
+    secrets: inherit
     permissions:
       contents: read
       pages: write
